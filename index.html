@@ -5,9 +5,9 @@
 <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>N-TEX — Machinery That Solves Production Challenges</title>
-  <meta name="description" content="N-TEX provides industrial machinery for printing, cutting, winding, baling and bag conversion — selected through an application-first process that matches machinery to your material, capacity and production challenge. Talk to our technical team.">
+  <meta name="description" content="From woven sacks and FIBC to corrugation, jute, non-woven and textile applications, N-TEX provides industrial machinery designed to improve production efficiency, process consistency and material handling.">
   <meta property="og:title" content="N-TEX — Machinery That Solves Production Challenges">
-  <meta property="og:description" content="N-TEX provides industrial machinery for printing, cutting, winding, baling and bag conversion — selected through an application-first process that matches machinery to your material, capacity and production challenge.">
+  <meta property="og:description" content="From woven sacks and FIBC to corrugation, jute, non-woven and textile applications, N-TEX provides industrial machinery designed to improve production efficiency, process consistency and material handling.">
   <meta property="og:type" content="website">
   <!-- DEPLOY STEP: replace the two placeholder values below with the live absolute URL -->
   <meta property="og:url" content="https://example.com/">
@@ -161,9 +161,25 @@
       font-size: 1.0625rem;
       color: var(--text-secondary);
       line-height: 1.75;
-      max-width: 65ch;
     }
     .section-body p + p { margin-top: 1rem; }
+    .section-body ul.content-list {
+      list-style: disc;
+      padding-left: 1.25rem;
+      margin: 0.75rem 0 1rem;
+    }
+    .section-body ul.content-list li + li { margin-top: 0.25rem; }
+    .section-body ul.content-list--cols { columns: 2; column-gap: 2rem; }
+    .sub-heading {
+      font-family: var(--font-display);
+      font-size: 1.1875rem; font-weight: 700;
+      line-height: 1.3;
+      color: var(--brand-fg);
+      margin: 1.5rem 0 0.75rem;
+    }
+    @media (max-width: 480px) {
+      .section-body ul.content-list--cols { columns: 1; }
+    }
 
     /* ─── Entrance Animations ─── */
     .reveal {
@@ -422,6 +438,12 @@
       color: var(--accent);
       flex-shrink: 0;
     }
+    .approach-item strong {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--brand-fg);
+    }
     .approach-cta { margin-top: 2.25rem; }
     .approach-image-col img {
       width: 100%; border-radius: 6px;
@@ -494,6 +516,14 @@
       line-height: 1.65;
       flex: 1;
     }
+    .machinery-card ul {
+      list-style: disc;
+      padding-left: 1.125rem;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      flex: 1;
+    }
     .machinery-cta {
       text-align: center; margin-top: 3rem;
       display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;
@@ -512,8 +542,8 @@
       padding: var(--section-pad) 0;
       position: relative;
     }
-    .service-detail-section:nth-child(odd) { background: var(--panel); }
-    .service-detail-section:nth-child(even) { background: var(--canvas); }
+    .service-detail-section:nth-child(odd) { background: var(--canvas); }
+    .service-detail-section:nth-child(even) { background: var(--panel); }
 
     .split-band {
       display: grid;
@@ -605,9 +635,16 @@
     /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
        DIFFERENTIATORS
     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-    #differentiators {
+    #differentiators,
+    #investment-questions,
+    #faq {
       padding: var(--section-pad) 0;
       background: var(--canvas);
+    }
+    #customized-machinery,
+    #production-solutions {
+      padding: var(--section-pad) 0;
+      background: var(--panel);
     }
     .diff-header {
       max-width: 700px; margin-bottom: 3.5rem;
@@ -690,6 +727,105 @@
       background: linear-gradient(90deg, var(--accent), var(--accent-muted));
       z-index: 0;
     }
+    .process-compare {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .process-panel {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2rem 1.75rem;
+      display: flex; flex-direction: column; gap: 1.25rem;
+      font-size: 1.0625rem; color: var(--text-secondary); line-height: 1.75;
+    }
+    .process-panel__lead {
+      font-family: var(--font-display);
+      font-size: 1.0625rem; font-weight: 700;
+      color: var(--brand-fg); line-height: 1.4;
+    }
+    .line-flow {
+      display: flex; flex-wrap: wrap; align-items: center;
+      gap: 0.5rem;
+    }
+    .line-flow__stage {
+      padding: 0.625rem 0.875rem;
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      font-family: var(--font-display);
+      font-size: 0.9375rem; font-weight: 700;
+      color: var(--brand-fg); line-height: 1.3;
+    }
+    .line-flow__arrow { color: var(--accent); font-weight: 700; }
+    .process-factors {
+      display: grid; gap: 0.5rem;
+    }
+    .process-factors li {
+      padding: 0.625rem 1rem;
+      background: var(--panel);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 4px 4px 0;
+      font-size: 0.9375rem; font-weight: 500;
+      line-height: 1.5;
+    }
+    .better-approach {
+      margin-top: 1.5rem;
+      padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem);
+      background: var(--brand-fg);
+      border-radius: 6px;
+      text-align: center;
+      color: rgba(255,255,255,0.72);
+      font-size: 1.0625rem; line-height: 1.75;
+    }
+    .better-approach h3 {
+      font-family: var(--font-display);
+      font-size: 1.375rem; font-weight: 700;
+      color: #fff; line-height: 1.3;
+    }
+    .approach-flow {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      margin: 2rem 0;
+    }
+    .approach-flow li {
+      position: relative;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 0.75rem;
+    }
+    .approach-flow__num {
+      width: 3rem; height: 3rem;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.0625rem; font-weight: 700;
+      flex-shrink: 0;
+    }
+    .approach-flow__label {
+      font-family: var(--font-display);
+      font-size: 1rem; font-weight: 700;
+      color: #fff; line-height: 1.3;
+    }
+    .approach-flow__arrow {
+      position: absolute; top: 0; right: 0;
+      height: 3rem;
+      display: flex; align-items: center;
+      transform: translateX(50%);
+      font-size: 1.25rem;
+      color: rgba(255,255,255,0.4);
+    }
+    .better-approach > p { max-width: 60ch; margin: 0 auto; }
+    .better-approach__cta { margin-top: 2rem; }
+    @media (max-width: 768px) {
+      .process-compare { grid-template-columns: 1fr; }
+      .approach-flow {
+        grid-template-columns: 1fr; gap: 1rem;
+        width: fit-content; margin-left: auto; margin-right: auto;
+      }
+      .approach-flow li { flex-direction: row; gap: 1rem; }
+      .approach-flow__arrow { display: none; }
+    }
     .process-step {
       display: flex; flex-direction: column; align-items: center; text-align: center;
       padding: 0 2rem;
@@ -737,6 +873,7 @@
       display: grid; grid-template-columns: repeat(5, 1fr);
       gap: 1.5rem;
     }
+    .trust-grid--three { grid-template-columns: repeat(3, 1fr); }
     .trust-card {
       text-align: center;
       padding: 1.5rem 1rem;
@@ -1111,12 +1248,13 @@
     <ul id="nav-links" role="list">
       <li><a href="#home">Home</a></li>
       <li><a href="#problem-statement">Challenges</a></li>
-      <li><a href="#approach">Our Approach</a></li>
+      <li><a href="#approach">Why N-TEX</a></li>
+      <li><a href="#machinery-flexographic">Solutions</a></li>
       <li><a href="#machinery-overview">Machinery</a></li>
-      <li><a href="#who-we-serve">Who We Serve</a></li>
-      <li><a href="#differentiators">Why N-TEX</a></li>
-      <li><a href="#consultation-process">How It Works</a></li>
-      <li><a href="#trust-signals">Our Track Record</a></li>
+      <li><a href="#who-we-serve">Industries</a></li>
+      <li><a href="#differentiators">Machine Selection</a></li>
+      <li><a href="#trust-signals">Quality</a></li>
+      <li><a href="#faq">FAQ</a></li>
     </ul>
 
     <div id="nav-cta">
@@ -1133,12 +1271,13 @@
   <div id="nav-mobile" role="navigation" aria-label="Mobile navigation">
     <a href="#home">Home</a>
     <a href="#problem-statement">Challenges</a>
-    <a href="#approach">Our Approach</a>
+    <a href="#approach">Why N-TEX</a>
+    <a href="#machinery-flexographic">Solutions</a>
     <a href="#machinery-overview">Machinery</a>
-    <a href="#who-we-serve">Who We Serve</a>
-    <a href="#differentiators">Why N-TEX</a>
-    <a href="#consultation-process">How It Works</a>
-    <a href="#trust-signals">Our Track Record</a>
+    <a href="#who-we-serve">Industries</a>
+    <a href="#differentiators">Machine Selection</a>
+    <a href="#trust-signals">Quality</a>
+    <a href="#faq">FAQ</a>
     <a id="nav-mobile-cta" href="#contact-cta">Talk to Us</a>
   </div>
 
@@ -1236,11 +1375,12 @@
       <div class="page-hero-scrim" aria-hidden="true"></div>
       <div class="page-hero-content container">
         <div class="page-hero-inner">
-          <p class="page-hero-kicker reveal">Application-First Industrial Machinery</p>
-          <h1 class="reveal reveal-delay-1">The Right Machinery Starts With Understanding Your <span class="accent-word">Production Challenge</span></h1>
+          <p class="page-hero-kicker reveal">N-TEX Industrial Machinery</p>
+          <h1 class="reveal reveal-delay-1">Machinery That Solves <span class="accent-word">Production Challenges</span></h1>
           <div class="hero-lede reveal reveal-delay-2">
-            <p>Choosing machinery on speed or price alone without evaluating process fit is one of the most costly decisions a manufacturer can make. N-TEX works differently.</p>
-            <p>Before any machine is recommended, we start by understanding your material, application, production capacity, automation requirements and the specific challenge you are trying to solve.</p>
+            <p>From woven sacks and FIBC to corrugation, jute, non-woven and textile applications, N-TEX provides industrial machinery designed to improve production efficiency, process consistency and material handling.</p>
+            <p>When production slows down, quality becomes inconsistent or manual processes create unnecessary losses, the right machinery can make a measurable difference.</p>
+            <p>N-TEX combines automation, engineering experience and application-focused solutions to help manufacturers build more efficient production processes.</p>
           </div>
           <div class="page-hero-actions reveal reveal-delay-3">
             <a href="#contact-cta" class="btn btn--primary">Talk to Our Technical Team</a>
@@ -1292,181 +1432,153 @@
             <img src="assets/production-bottleneck.jpg" alt="Woven sack fabric on an industrial production line conveyor showing throughput challenges" loading="lazy" width="800" height="600">
           </div>
           <div class="problem-content">
-            <p class="kicker reveal">Understanding the Challenge</p>
-            <h2 id="problem-heading" class="section-heading reveal reveal-delay-1">Production Challenges That Cost More Than They Appear</h2>
+            <p class="kicker reveal">The Problem</p>
+            <h2 id="problem-heading" class="section-heading reveal reveal-delay-1">Is Your Production Process Working Harder Than It Should?</h2>
             <div class="section-body reveal reveal-delay-2">
-              <p>Manufacturers across packaging, textile, agriculture and recycling sectors share a common set of operational frustrations — and most of them compound over time rather than resolve themselves.</p>
-              <p>The root cause in many of these situations is not the machinery itself. It is that machinery was selected without a thorough evaluation of the material being processed, the production environment, the throughput requirement and the specific stage of the production line where the bottleneck actually sits.</p>
+              <p>Manufacturing challenges often don't come from a single machine. They arise from bottlenecks across the production process.</p>
+              <p>Common challenges include:</p>
             </div>
             <div class="problem-pain-points reveal reveal-delay-3">
               <div class="pain-chip">
-                <svg class="pain-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.5L10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                Inconsistent print quality
+                <svg class="pain-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M10 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Slow cutting and conversion processes
               </div>
               <div class="pain-chip">
-                <svg class="pain-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M10 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                Throughput bottlenecks
+                <svg class="pain-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.5L10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                Inconsistent printing quality
               </div>
               <div class="pain-chip">
                 <svg class="pain-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="4" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="1.5"/></svg>
                 Excessive manual handling
               </div>
               <div class="pain-chip">
-                <svg class="pain-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v4l2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/></svg>
-                Winding tension failures
-              </div>
-              <div class="pain-chip">
-                <svg class="pain-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.5"/></svg>
-                Difficult bale handling
-              </div>
-              <div class="pain-chip">
                 <svg class="pain-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13 8 3l5 10H3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 9v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
                 Material wastage
               </div>
+              <div class="pain-chip">
+                <svg class="pain-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.5"/></svg>
+                Difficult bale handling and storage
+              </div>
+              <div class="pain-chip">
+                <svg class="pain-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v4l2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/></svg>
+                Inconsistent winding tension
+              </div>
+              <div class="pain-chip">
+                <svg class="pain-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M10 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Low production flexibility
+              </div>
+              <div class="pain-chip">
+                <svg class="pain-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.5L10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                Frequent process interruptions
+              </div>
+              <div class="pain-chip">
+                <svg class="pain-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="4" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="1.5"/></svg>
+                Difficulty scaling production capacity
+              </div>
+              <div class="pain-chip">
+                <svg class="pain-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13 8 3l5 10H3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 9v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                Higher operating costs
+              </div>
             </div>
-          </div>
+          </div>          
         </div>
+                    <div class="section-body reveal reveal-delay-3" style="margin-top:2rem;">
+              <p>When these issues continue, they can affect productivity, delivery schedules, quality and overall manufacturing efficiency.</p>
+              <h3 class="sub-heading">The Solution Starts With the Right Process</h3>
+              <p>Instead of simply adding more manpower, manufacturers can improve productivity by identifying where the process is losing time, consistency or material—and selecting machinery accordingly.</p>
+              <p>N-TEX helps manufacturers address these challenges with application-focused machinery solutions.</p>
+            </div>
       </div>
     </section>
 
-    <!-- ─── APPROACH ─── -->
+    <!-- ─── WHY N-TEX ─── -->
     <section id="approach" aria-labelledby="approach-heading">
       <div class="container">
         <div class="approach-grid">
           <div class="approach-content">
-            <p class="kicker reveal">Our Process</p>
-            <h2 id="approach-heading" class="section-heading reveal reveal-delay-1">Application-Focused Machinery Selection: Process Understanding Before Product Recommendation</h2>
+            <p class="kicker reveal">Why N-TEX?</p>
+            <h2 id="approach-heading" class="section-heading reveal reveal-delay-1">Engineering Machinery Around Your Production Needs</h2>
             <div class="section-body reveal reveal-delay-2">
-              <p>N-TEX does not begin with a product list. Every engagement begins with a structured evaluation of your production context — because the machinery that performs well in one application can be the wrong choice for a superficially similar one.</p>
-              <p>This process-first approach means the machinery we recommend is selected for fit — fit to your material properties, fit to your throughput targets, fit to the upstream and downstream stages your line already runs.</p>
+              <p>Every manufacturing operation has different materials, output requirements, product dimensions and process conditions.</p>
+              <p>That is why machinery selection should not begin with:</p>
+              <p><strong>“Which machine should we buy?”</strong></p>
+              <p>It should begin with:</p>
+              <p><strong>“What problem are we trying to solve?”</strong></p>
+              <p>N-TEX focuses on understanding the application and providing machinery suited to the process.</p>
+              <p>The company states that its approach is based on understanding customer requirements, newer technologies and solutions designed around client needs.</p>
             </div>
-            <div class="approach-six reveal reveal-delay-3">
-              <div class="approach-item"><span class="num">01</span> Your material</div>
-              <div class="approach-item"><span class="num">02</span> Your application</div>
-              <div class="approach-item"><span class="num">03</span> Production capacity</div>
-              <div class="approach-item"><span class="num">04</span> Automation level</div>
-              <div class="approach-item"><span class="num">05</span> Existing machinery</div>
-              <div class="approach-item"><span class="num">06</span> Your specific challenge</div>
-            </div>
-            <div class="approach-cta reveal reveal-delay-4">
-              <a href="#contact-cta" class="btn btn--primary">Request a Technical Consultation</a>
-            </div>
-          </div>
+          </div>          
           <div class="approach-image-col reveal reveal-delay-2">
             <img src="assets/technical-consultation.jpg" alt="N-TEX engineers evaluating machinery specifications in a manufacturing environment" loading="lazy" width="800" height="600">
           </div>
         </div>
+        <h3 class="sub-heading">What N-TEX Brings</h3>
+            <div class="approach-six reveal reveal-delay-3" style="margin-top:1rem;">
+              <div class="approach-item"><span class="num">01</span> <span><strong>Automation</strong>Technology designed to reduce unnecessary manual intervention.</span></div>
+              <div class="approach-item"><span class="num">02</span> <span><strong>Innovation</strong>Machinery developed around changing manufacturing requirements.</span></div>
+              <div class="approach-item"><span class="num">03</span> <span><strong>Application Knowledge</strong>Solutions across multiple packaging, textile, agricultural and material-handling applications.</span></div>
+              <div class="approach-item"><span class="num">04</span> <span><strong>Customization</strong>Customized solutions are available for several machine applications.</span></div>
+              <div class="approach-item" style="grid-column:1 / -1;"><span class="num">05</span> <span><strong>Quality Focus</strong>N-TEX describes its quality approach around testing, updated standards and consistent manufacturing practices.</span></div>
+            </div>
+            <div class="approach-cta reveal reveal-delay-4">
+              <a href="#contact-cta" class="btn btn--primary">Request a Technical Consultation</a>
+            </div>
       </div>
     </section>
 
-    <!-- ─── MACHINERY OVERVIEW ─── -->
-    <section id="machinery-overview" aria-labelledby="machinery-heading">
-      <div class="container">
-        <div class="machinery-header">
-          <p class="kicker reveal">The Portfolio</p>
-          <h2 id="machinery-heading" class="section-heading reveal reveal-delay-1">Machinery Across Every Critical Production Stage</h2>
-          <div class="section-body reveal reveal-delay-2">
-            <p>N-TEX supplies industrial machinery spanning printing, cutting, winding, bale pressing, bag conversion and board processing — covering the production stages where efficiency, consistency and process reliability matter most.</p>
-          </div>
-        </div>
-        <div class="machinery-grid">
-          <div class="machinery-card reveal">
-            <div class="machinery-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 18 18" fill="none"><rect x="2" y="5" width="14" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5 5V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="1.5"/><path d="M6 9h6M6 11.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </div>
-            <h3>Flexographic Printing Machinery</h3>
-            <p>Multi-colour flexographic printing for HDPE/PP woven sacks, FIBC, big bags, jute and canvas bags, corrugated paper, multiwall paper sacks and industrial substrates.</p>
-          </div>
-          <div class="machinery-card reveal reveal-delay-1">
-            <div class="machinery-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 18 18" fill="none"><path d="M3 9h12M12 5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 5v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </div>
-            <h3>Fabric and Reel-to-Sheet Cutting</h3>
-            <p>Manual and automatic cutting configurations for woven sack fabric. Addresses slow conversion throughput and positions cutting to keep pace with the rest of the line.</p>
-          </div>
-          <div class="machinery-card reveal reveal-delay-2">
-            <div class="machinery-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="9" r="2" stroke="currentColor" stroke-width="1.5"/><path d="M9 3v2M9 13v2M3 9h2M13 9h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </div>
-            <h3>Winding Machinery</h3>
-            <p>High-Speed Magnetic Cheese Winder and Automatic Pirn Winder Machines. Consistent tension, different capacities and operating speeds for your specific requirements.</p>
-          </div>
-          <div class="machinery-card reveal reveal-delay-3">
-            <div class="machinery-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 18 18" fill="none"><rect x="3" y="6" width="12" height="9" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M6 6V4.5a3 3 0 0 1 6 0V6" stroke="currentColor" stroke-width="1.5"/><path d="M6 10.5h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </div>
-            <h3>Hydraulic Bale Press</h3>
-            <p>10 tons to 200 tons and above. Handles woven sacks, FIBC, paper, cotton, coir, PET, metal, aluminium, tin and agricultural materials. Reduces floor space and improves throughput.</p>
-          </div>
-          <div class="machinery-card reveal reveal-delay-1">
-            <div class="machinery-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 18 18" fill="none"><path d="M2 13V7l7-4 7 4v6l-7 4-7-4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 3v14M2 7l7 4 7-4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-            </div>
-            <h3>Bag Conversion Lines</h3>
-            <p>Conversion line machinery for bag manufacturing operations, supporting production efficiency across flexible packaging formats.</p>
-          </div>
-          <div class="machinery-card reveal reveal-delay-2">
-            <div class="machinery-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5 8.5h8M5 11.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </div>
-            <h3>Board Pressing Machines</h3>
-            <p>Board pressing machinery for corrugation and paper-based packaging producers, addressing pressing consistency and throughput in board processing.</p>
-          </div>
-          <div class="machinery-card reveal reveal-delay-3">
-            <div class="machinery-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 18 18" fill="none"><path d="M3 15V3h12v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 8h6M6 11h4M6 5h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </div>
-            <h3>D-Cut Bag Offset Printing</h3>
-            <p>Offset printing machinery configured for D-cut bag production, combining print quality with the specific handling requirements of this bag format.</p>
-          </div>
-          <div class="machinery-card reveal reveal-delay-4">
-            <div class="machinery-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 18 18" fill="none"><rect x="1" y="5" width="16" height="8" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5 5V4M13 5V4M5 13v1M13 13v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4 9h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </div>
-            <h3>Wide Width Paper Printing</h3>
-            <p>Printing machinery for wide-format paper substrates, serving industrial paper packaging and multiwall sack manufacturers requiring consistent output across wide-width material.</p>
-          </div>
-        </div>
-        <div class="machinery-cta reveal reveal-delay-2">
-          <a href="#contact-cta" class="btn btn--primary">Get My Machinery Recommendation</a>
-          <a href="#consultation-process" class="btn btn--ghost">See How It Works</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── FLEXOGRAPHIC DETAIL ─── -->
+    <!-- ─── CHALLENGE 01: FLEXOGRAPHIC PRINTING ─── -->
     <section id="machinery-flexographic" class="service-detail-section" aria-labelledby="flex-heading">
       <div class="container">
+        <div class="machinery-header">
+          <p class="kicker reveal">Solutions by Production Challenge</p>
+          <h2 id="solutions-heading" class="section-heading reveal reveal-delay-1">One Manufacturing Process. Multiple Possible Bottlenecks.</h2>
+        </div>
         <div class="split-band">
           <div class="split-image-col reveal">
             <img src="assets/flexographic-printing-machine.jpg" alt="Industrial flexographic printing machine printing HDPE woven sacks" loading="lazy" width="1200" height="675">
           </div>
           <div class="split-content-col">
-            <p class="kicker reveal">Printing Machinery</p>
-            <h2 id="flex-heading" class="section-heading reveal reveal-delay-1">Flexographic Printing Machinery</h2>
+            <p class="kicker reveal">Challenge 01</p>
+            <h2 id="flex-heading" class="section-heading reveal reveal-delay-1">Printing Is Slowing Down Production</h2>
             <div class="section-body reveal reveal-delay-2">
-              <p>Inconsistent printing quality is not just a cosmetic problem for industrial packaging manufacturers. It drives product rejections, creates rework cycles, and in regulated or branded supply chains, it introduces compliance and reputational risk.</p>
-              <p>N-TEX flexographic printing machinery is configured for the specific demands of industrial substrate printing. Substrates covered include HDPE and PP woven sacks, FIBC and big bags, jute bags, canvas bags, corrugated paper, multiwall paper sacks and other industrial packaging substrates. Multiple colour configurations are available to match your print specification requirements.</p>
-              <p>The selection process begins with your substrate, your print requirement and your production volume — not with a standard machine spec.</p>
+              <p>For woven sacks, FIBC, jute bags, corrugated materials and other substrates, printing requirements can vary significantly.</p>
+              <p><strong>N-TEX Solution:</strong></p>
+              <h3 class="sub-heading" style="margin-top:0.5rem;">Flexographic Printing Machinery</h3>
+              <p>Designed for applications including:</p>
+              <ul class="content-list content-list--cols">
+                <li>HDPE / PP woven sacks</li>
+                <li>FIBC</li>
+                <li>Big Bags</li>
+                <li>Jute &amp; canvas bags</li>
+                <li>Corrugated paper</li>
+                <li>Multiwall paper sacks</li>
+                <li>Other industrial substrates</li>
+              </ul>
+              <p>N-TEX offers flexographic printing machines in multiple configurations, including machines with different numbers of printing colours depending on the application.</p>
             </div>
             <div class="service-cta reveal reveal-delay-3">
-              <a href="#contact-cta" class="btn btn--primary">Discuss Your Requirement</a>
+              <a href="#contact-cta" class="btn btn--primary">Find the Right Printing Solution →</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ─── CUTTING DETAIL ─── -->
+    <!-- ─── CHALLENGE 02: CUTTING ─── -->
     <section id="machinery-cutting" class="service-detail-section" aria-labelledby="cutting-heading">
       <div class="container">
         <div class="split-band split-band--reverse">
           <div class="split-content-col">
-            <p class="kicker reveal">Cutting Machinery</p>
-            <h2 id="cutting-heading" class="section-heading reveal reveal-delay-1">Fabric and Reel-to-Sheet Cutting Machinery</h2>
+            <p class="kicker reveal">Challenge 02</p>
+            <h2 id="cutting-heading" class="section-heading reveal reveal-delay-1">Cutting Is Creating Manual Bottlenecks</h2>
             <div class="section-body reveal reveal-delay-2">
-              <p>Slow cutting and conversion processes are a common source of throughput bottlenecks in woven sack and fabric-based packaging manufacturing. When cutting capacity does not match the output of upstream or downstream stages, the entire line slows to the pace of its weakest point.</p>
-              <p>N-TEX fabric and reel-to-sheet cutting machinery is available in both manual and automatic configurations. Automatic configurations reduce manual handling dependency and support consistent cut quality across high-volume production runs. Manual configurations suit operations where flexibility across material types or run sizes is the priority.</p>
+              <p>Manual cutting can become difficult when production volumes increase.</p>
+              <p>The objective isn't simply to cut material—it is to achieve repeatable cutting, easier operation and better process control.</p>
+              <h3 class="sub-heading">N-TEX Solution: Fabric &amp; Reel-to-Sheet Cutting Machinery</h3>
+              <p>Solutions are available for woven sack fabric and other material applications, including manual and automatic cutting configurations.</p>
+            </div>
+            <div class="service-cta reveal reveal-delay-3">
+              <a href="#contact-cta" class="btn btn--primary">Explore Cutting Machinery →</a>
             </div>
           </div>
           <div class="split-image-col reveal reveal-delay-1">
@@ -1476,7 +1588,7 @@
       </div>
     </section>
 
-    <!-- ─── WINDING DETAIL ─── -->
+    <!-- ─── CHALLENGE 03: WINDING ─── -->
     <section id="machinery-winding" class="service-detail-section" aria-labelledby="winding-heading">
       <div class="container">
         <div class="split-band">
@@ -1484,33 +1596,57 @@
             <img src="assets/winding-machinery.jpg" alt="High-speed magnetic cheese winder machine winding yarn packages" loading="lazy" width="1200" height="675">
           </div>
           <div class="split-content-col">
-            <p class="kicker reveal">Winding Machinery</p>
-            <h2 id="winding-heading" class="section-heading reveal reveal-delay-1">Winding Machinery</h2>
+            <p class="kicker reveal">Challenge 03</p>
+            <h2 id="winding-heading" class="section-heading reveal reveal-delay-1">Winding Quality Is Affecting the Next Process</h2>
             <div class="section-body reveal reveal-delay-2">
-              <p>Inconsistent winding tension is one of those production problems that often presents itself far downstream from where it actually originates. Yarn or tape wound under variable tension creates quality failures in weaving, knitting or conversion stages.</p>
-              <p>The range includes the High-Speed Magnetic Cheese Winder and the Automatic Pirn Winder Machine, both available across different winding capacities and operating speeds. The magnetic tension control in the cheese winder maintains consistent tension throughout the winding cycle, reducing variation between packages and improving downstream process reliability.</p>
+              <p>Poor winding can create downstream problems such as:</p>
+              <ul class="content-list">
+                <li>Uneven material handling</li>
+                <li>Inconsistent roll formation</li>
+                <li>Process interruptions</li>
+                <li>Difficulty maintaining production consistency</li>
+              </ul>
+              <h3 class="sub-heading">N-TEX Solution: Winding Machinery</h3>
+              <p>N-TEX offers winding solutions including:</p>
+              <p><strong>High-Speed Magnetic Cheese Winder</strong><br>and<br><strong>Automatic Pirn Winder Machines</strong></p>
+              <p>The automatic pirn winding range is designed for textile applications and includes different winding capacities and operating speeds depending on material/application requirements.</p>
             </div>
             <div class="service-cta reveal reveal-delay-3">
-              <a href="#contact-cta" class="btn btn--primary">Discuss Your Requirement</a>
+              <a href="#contact-cta" class="btn btn--primary">Explore Winding Solutions →</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ─── BALE PRESS DETAIL ─── -->
+    <!-- ─── CHALLENGE 04: BALE PRESS ─── -->
     <section id="machinery-bale-press" class="service-detail-section" aria-labelledby="bale-heading">
       <div class="container">
         <div class="split-band split-band--reverse">
           <div class="split-content-col">
-            <p class="kicker reveal">Hydraulic Bale Press</p>
-            <h2 id="bale-heading" class="section-heading reveal reveal-delay-1">Hydraulic Bale Press: 10 to 200 Tons and Above</h2>
+            <p class="kicker reveal">Challenge 04</p>
+            <h2 id="bale-heading" class="section-heading reveal reveal-delay-1">Loose Materials Are Consuming Valuable Space</h2>
             <div class="section-body reveal reveal-delay-2">
-              <p>Loose or poorly formed bales consume floor space, complicate storage logistics and make material handling slower and more labour-intensive than it needs to be. For processors dealing with high volumes of woven sacks, FIBC, paper, cotton, coir, PET, metal, aluminium, tin or agricultural materials, baling efficiency directly affects both operating costs and available floor space.</p>
-              <p>The N-TEX hydraulic bale press range covers capacities from 10 tons to 200 tons and above — a range that allows the correct press to be specified for the material density and bale size your operation requires. Material type, volume per shift, bale weight targets and the physical constraints of your facility are all factored into the configuration recommended.</p>
+              <p>Waste materials, finished bags and recyclable materials can occupy significant storage space when they are not properly compressed.</p>
+              <h3 class="sub-heading">N-TEX Solution: Hydraulic Bale Press</h3>
+              <p>Baling can help convert loose materials into more manageable compressed units.</p>
+              <p>N-TEX bale press solutions are available across applications including:</p>
+              <ul class="content-list content-list--cols">
+                <li>HDPE / PP woven sacks</li>
+                <li>FIBC bags</li>
+                <li>Paper waste</li>
+                <li>Cotton</li>
+                <li>Coir</li>
+                <li>PET bottles</li>
+                <li>Metal scrap</li>
+                <li>Aluminium</li>
+                <li>Tin scrap</li>
+                <li>Agricultural materials</li>
+              </ul>
+              <p>Models are available from 10 tons to 200 tons and above, with different operating configurations.</p>
             </div>
             <div class="service-cta reveal reveal-delay-3">
-              <a href="#contact-cta" class="btn btn--primary">Discuss Your Requirement</a>
+              <a href="#contact-cta" class="btn btn--primary">Explore Bale Press Solutions →</a>
             </div>
           </div>
           <div class="split-image-col reveal reveal-delay-1">
@@ -1520,201 +1656,447 @@
       </div>
     </section>
 
-    <!-- ─── WHO WE SERVE ─── -->
+    <!-- ─── PRODUCT SOLUTIONS ─── -->
+    <section id="machinery-overview" aria-labelledby="machinery-heading">
+      <div class="container">
+        <div class="machinery-header">
+          <p class="kicker reveal">Product Solutions</p>
+          <h2 id="machinery-heading" class="section-heading reveal reveal-delay-1">Machinery for Multiple Industrial Applications</h2>
+        </div>
+        <div class="machinery-grid">
+          <div class="machinery-card reveal">
+            <div class="machinery-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 18 18" fill="none"><rect x="2" y="5" width="14" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5 5V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="1.5"/><path d="M6 9h6M6 11.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Woven Sacks &amp; Raffia</h3>
+            <ul>
+              <li>Flexographic Printing Machines</li>
+              <li>Roll-to-Roll / Roll-to-Cut Printing Machines</li>
+              <li>Automatic Cutting Machines</li>
+              <li>Manual Cutting Machines</li>
+              <li>Cheese Winding Machines</li>
+              <li>Cheese Pipe Straighteners</li>
+              <li>Bag Conversion Lines</li>
+              <li>Hydraulic Bale Presses</li>
+            </ul>
+          </div>
+          <div class="machinery-card reveal reveal-delay-1">
+            <div class="machinery-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 18 18" fill="none"><path d="M3 9h12M12 5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 5v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <h3>FIBC</h3>
+            <ul>
+              <li>Sheeted Flexographic Printing Machines</li>
+              <li>Belt Cutting Machines</li>
+              <li>Wide Width Fabric Cutting Machines</li>
+              <li>Palletizing Hydraulic Bale Presses</li>
+            </ul>
+          </div>
+          <div class="machinery-card reveal reveal-delay-2">
+            <div class="machinery-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="9" r="2" stroke="currentColor" stroke-width="1.5"/><path d="M9 3v2M9 13v2M3 9h2M13 9h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Jute</h3>
+            <ul>
+              <li>Flexographic Printing Machines</li>
+              <li>Reel-to-Sheet Cutting Machines</li>
+              <li>Heavy-Duty Bale Presses</li>
+            </ul>
+          </div>
+          <div class="machinery-card reveal reveal-delay-3">
+            <div class="machinery-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 18 18" fill="none"><rect x="3" y="6" width="12" height="9" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M6 6V4.5a3 3 0 0 1 6 0V6" stroke="currentColor" stroke-width="1.5"/><path d="M6 10.5h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Corrugation</h3>
+            <ul>
+              <li>Flexographic Printing Machines</li>
+              <li>Kraft Paper Printing Machines</li>
+              <li>Board Pressing Machines</li>
+              <li>Reel-to-Sheet Cutting Machines</li>
+              <li>Waste Paper Hydraulic Presses</li>
+            </ul>
+          </div>
+          <div class="machinery-card reveal reveal-delay-1">
+            <div class="machinery-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 18 18" fill="none"><path d="M2 13V7l7-4 7 4v6l-7 4-7-4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 3v14M2 7l7 4 7-4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Textile</h3>
+            <ul>
+              <li>Automatic Pirn Winder Machines</li>
+              <li>Cotton Hydraulic Bale Presses</li>
+            </ul>
+          </div>
+          <div class="machinery-card reveal reveal-delay-2">
+            <div class="machinery-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5 8.5h8M5 11.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Non-Woven &amp; Shopping Bags</h3>
+            <ul>
+              <li>Flexographic Printing Machines</li>
+              <li>D-Cut Bag Offset Printing Machines</li>
+              <li>Wide Width Paper Printing Machines</li>
+            </ul>
+          </div>
+          <div class="machinery-card reveal reveal-delay-3">
+            <div class="machinery-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 18 18" fill="none"><path d="M3 15V3h12v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 8h6M6 11h4M6 5h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Plastic &amp; Scrap</h3>
+            <ul>
+              <li>Hydraulic PET / Plastic Scrap Bale Presses</li>
+            </ul>
+          </div>
+          <div class="machinery-card reveal reveal-delay-4">
+            <div class="machinery-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 18 18" fill="none"><rect x="1" y="5" width="16" height="8" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5 5V4M13 5V4M5 13v1M13 13v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4 9h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Agriculture</h3>
+            <ul>
+              <li>Hydraulic Bale Presses</li>
+            </ul>
+          </div>
+        </div>
+        <p class="section-body reveal reveal-delay-1" style="margin:2.5rem auto 0;text-align:center;">N-TEX's current product catalogue spans these application categories.</p>
+        <div class="machinery-cta reveal reveal-delay-2" style="margin-top:2rem;">
+          <a href="#contact-cta" class="btn btn--primary">Get My Machinery Recommendation</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── INDUSTRY APPLICATIONS ─── -->
     <section id="who-we-serve" aria-labelledby="serve-heading">
       <div class="container">
         <div class="serve-layout">
           <div>
-            <p class="kicker reveal">Who We Serve</p>
-            <h2 id="serve-heading" class="section-heading reveal reveal-delay-1">Built for Industrial Manufacturers Across Packaging, Textile and Processing Sectors</h2>
-            <div class="section-body reveal reveal-delay-2">
-              <p>N-TEX machinery is specified for manufacturers operating across a broad range of industrial production environments. If your operation falls into one of the segments below, the machinery requirements — and the production challenges that come with them — are ones N-TEX has direct application experience with.</p>
-            </div>
+            <p class="kicker reveal">Industry Applications</p>
+            <h2 id="serve-heading" class="section-heading reveal reveal-delay-1">Built for Diverse Manufacturing Environments</h2>
             <div style="margin-top:2rem;" class="reveal reveal-delay-3">
               <img src="assets/manufacturer-sectors.jpg" alt="Aerial view of diverse industrial manufacturing facility showing packaging and textile production" loading="lazy" width="1200" height="675" style="border-radius:6px;box-shadow:0 16px 48px rgba(0,0,0,0.35);">
             </div>
           </div>
           <div class="serve-grid reveal reveal-delay-2">
             <div class="serve-item">
-              <h3>Woven Sack &amp; Raffia</h3>
-              <p>PP or HDPE woven sacks, raffia tape and fabric products requiring printing, cutting, winding and baling.</p>
+              <h3>Packaging</h3>
+              <p>Woven sacks, FIBC, paper bags and flexible packaging require reliable printing, cutting and conversion processes.</p>
             </div>
             <div class="serve-item">
-              <h3>FIBC &amp; Big Bag</h3>
-              <p>Flexible intermediate bulk container and big bag manufacturers where print quality and bale press capacity matter.</p>
+              <h3>Textile</h3>
+              <p>Winding and material-handling processes require consistency and controlled operation.</p>
             </div>
             <div class="serve-item">
-              <h3>Corrugation &amp; Paper</h3>
-              <p>Corrugated board and paper packaging producers requiring wide-format printing, board pressing and baling.</p>
+              <h3>Corrugation</h3>
+              <p>Printing, cutting, pressing and waste handling all contribute to production efficiency.</p>
             </div>
             <div class="serve-item">
-              <h3>Jute &amp; Canvas Bags</h3>
-              <p>Natural fibre bag manufacturers requiring machinery configured for jute and canvas characteristics.</p>
+              <h3>Agriculture</h3>
+              <p>Baling and material handling can help manage agricultural materials more efficiently.</p>
             </div>
             <div class="serve-item">
-              <h3>Non-Woven &amp; Shopping Bag</h3>
-              <p>Non-woven fabric bag producers requiring cutting, printing and conversion matched to non-woven properties.</p>
+              <h3>Recycling &amp; Scrap</h3>
+              <p>Compressing recyclable materials can make storage, transportation and handling more manageable.</p>
             </div>
             <div class="serve-item">
-              <h3>Textile Manufacturers</h3>
-              <p>Textile operations requiring winding and baling solutions for yarn management and package consistency.</p>
-            </div>
-            <div class="serve-item">
-              <h3>Agricultural Processors</h3>
-              <p>Agricultural operations where bale press capacity must match material density and volume requirements.</p>
-            </div>
-            <div class="serve-item">
-              <h3>Plastic &amp; PET Recyclers</h3>
-              <p>Recycling and scrap processing operations where bale press capacity and cycle efficiency drive throughput.</p>
+              <h3>Plastic Processing</h3>
+              <p>Specialized bale pressing solutions can support handling of plastic and PET scrap.</p>
             </div>
             <div class="serve-item">
               <h3>Protective Film</h3>
-              <p>Industrial operations handling protective film requiring cutting, winding or baling for film substrates.</p>
-            </div>
-            <div class="serve-item">
-              <h3>Industrial Manufacturers</h3>
-              <p>Any manufacturer who has identified a specific production stage as a constraint on efficiency or consistency.</p>
+              <p>Specialized applicator machinery can support film application for laminated and stainless-steel sheet applications.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ─── DIFFERENTIATORS ─── -->
+    <!-- ─── HOW TO CHOOSE THE RIGHT MACHINE ─── -->
     <section id="differentiators" aria-labelledby="diff-heading">
       <div class="container">
         <div class="diff-header">
-          <p class="kicker reveal">Why N-TEX</p>
-          <h2 id="diff-heading" class="section-heading reveal reveal-delay-1">Why Manufacturers Engage N-TEX Rather Than a Standard Machinery Supplier</h2>
+          <p class="kicker reveal">Machinery Selection</p>
+          <h2 id="diff-heading" class="section-heading reveal reveal-delay-1">How Do You Choose the Right Industrial Machine?</h2>
           <div class="section-body reveal reveal-delay-2">
-            <p>The difference between machinery that improves a production line and machinery that creates new problems within it usually comes down to how the selection decision was made.</p>
+            <p>Buying machinery based only on speed or price can create problems later.</p>
+            <p>A better approach is to evaluate the complete production requirement.</p>
           </div>
         </div>
         <div class="diff-grid">
           <div class="diff-card reveal">
             <div class="diff-num" aria-hidden="true">01</div>
-            <h3>Process Understanding Before Product Recommendation</h3>
-            <p>No machinery is recommended until your material, application, production capacity, automation requirement, existing machinery and specific challenge have been evaluated. This is an engineering process.</p>
+            <h3>What Material Are You Processing?</h3>
+            <p>HDPE, PP, paper, jute, textile, non-woven and other materials behave differently during processing.</p>
           </div>
           <div class="diff-card reveal reveal-delay-1">
             <div class="diff-num" aria-hidden="true">02</div>
-            <h3>Portfolio Spanning Multiple Production Stages</h3>
-            <p>N-TEX covers printing, cutting, winding, conversion, bale pressing and board processing. Production line optimisation can be considered across stages, not in isolation at a single machine.</p>
+            <h3>What Is Your Required Output?</h3>
+            <p>Machine capacity should match your current production requirements while considering future growth.</p>
           </div>
           <div class="diff-card reveal reveal-delay-2">
             <div class="diff-num" aria-hidden="true">03</div>
-            <h3>Customised Machinery Solutions</h3>
-            <p>Where standard configurations do not match a specific material, dimension or output requirement, customised machinery solutions are available. Production processes vary — machinery specifications should reflect that.</p>
+            <h3>How Much Automation Do You Need?</h3>
+            <p>Manual, semi-automatic and fully automatic systems can offer different levels of control, labour involvement and investment.</p>
           </div>
           <div class="diff-card reveal reveal-delay-1">
             <div class="diff-num" aria-hidden="true">04</div>
-            <h3>Group Heritage With Roots Going Back to 1972</h3>
-            <p>Engineering experience and application knowledge built across decades of industrial machinery activity provides a depth of process understanding that newer entrants cannot replicate quickly.</p>
+            <h3>What Is the Downstream Process?</h3>
+            <p>A machine should work effectively with the processes before and after it.</p>
           </div>
           <div class="diff-card reveal reveal-delay-2">
             <div class="diff-num" aria-hidden="true">05</div>
-            <h3>International Export Activity</h3>
-            <p>N-TEX machinery is exported internationally, reflecting application experience across different production environments, regulatory contexts and operational requirements.</p>
+            <h3>What Quality Level Do You Need?</h3>
+            <p>Printing accuracy, cutting consistency, winding quality and bale density can all influence the final production outcome.</p>
           </div>
           <div class="diff-card reveal reveal-delay-3">
             <div class="diff-num" aria-hidden="true">06</div>
-            <h3>In-House Testing and Quality Control</h3>
-            <p>In-house testing and quality-control processes are part of the production and pre-delivery workflow — supporting machinery reliability from day one of operation.</p>
+            <h3>Is Customization Required?</h3>
+            <p>Some applications require machinery configurations adapted to specific materials, dimensions or production requirements.</p>
           </div>
-          <div class="diff-card reveal" style="grid-column: span 3;">
-            <div class="diff-num" aria-hidden="true">07</div>
-            <h3>Full Production Line Perspective</h3>
-            <p>A bottleneck at one stage slows the entire line. N-TEX evaluates how machinery fits within the broader production context, not just whether it meets individual machine specifications. This is what distinguishes a process partner from a transactional supplier.</p>
-          </div>
+        </div>
+        <div class="contact-promise reveal reveal-delay-1">
+          The right machine isn't necessarily the fastest machine.<br>
+          It is the machine that fits your complete production process.
         </div>
       </div>
     </section>
 
-    <!-- ─── HOW IT WORKS ─── -->
+    <!-- ─── WHY PROCESS-BASED MACHINERY MATTERS ─── -->
     <section id="consultation-process" aria-labelledby="process-heading">
       <div class="container">
         <div class="process-header">
-          <p class="kicker reveal" style="justify-content:center;">The Consultation Process</p>
-          <h2 id="process-heading" class="section-heading reveal reveal-delay-1">How the Enquiry and Consultation Process Works</h2>
-          <div class="section-body reveal reveal-delay-2" style="text-align:left;margin:0 auto;">
-            <p>Getting a machinery recommendation from N-TEX is a structured process built around your production context.</p>
+          <p class="kicker reveal" style="justify-content:center;">Why Process-Based Machinery Matters</p>
+          <h2 id="process-heading" class="section-heading reveal reveal-delay-1">Don't Optimize One Machine. Optimize the Process.</h2>
+        </div>
+        <div class="process-compare">
+          <div class="process-panel reveal">
+            <p class="process-panel__lead">Imagine a production line where:</p>
+            <p class="line-flow">
+              <span class="line-flow__stage">Printing</span>
+              <span class="line-flow__arrow" aria-hidden="true">→</span>
+              <span class="line-flow__stage">Cutting</span>
+              <span class="line-flow__arrow" aria-hidden="true">→</span>
+              <span class="line-flow__stage">Conversion</span>
+              <span class="line-flow__arrow" aria-hidden="true">→</span>
+              <span class="line-flow__stage">Baling</span>
+            </p>
+            <p>If one stage operates significantly slower than the others, the entire process can develop a bottleneck.</p>
+          </div>
+          <div class="process-panel reveal reveal-delay-1">
+            <p class="process-panel__lead">Similarly, increasing machine speed without addressing:</p>
+            <ul class="process-factors">
+              <li>material handling,</li>
+              <li>operator intervention,</li>
+              <li>changeover time,</li>
+              <li>downstream capacity,</li>
+              <li>quality control,</li>
+            </ul>
+            <p>may not deliver the expected improvement.</p>
           </div>
         </div>
-        <div class="process-steps">
-          <div class="process-step reveal">
-            <div class="process-step__num" aria-hidden="true">1</div>
-            <div>
-              <h3>Share Your Production Context</h3>
-              <p>Tell the N-TEX technical team about your material, application, production capacity requirements, level of automation needed, existing machinery setup, and the specific production challenge you are trying to address. The more detail you provide, the more accurate the evaluation.</p>
-            </div>
+        <div class="better-approach reveal reveal-delay-2">
+          <h3>A Better Approach</h3>
+          <ol class="approach-flow">
+            <li>
+              <span class="approach-flow__num" aria-hidden="true">1</span>
+              <span class="approach-flow__label">Identify</span>
+              <span class="approach-flow__arrow" aria-hidden="true">→</span>
+            </li>
+            <li>
+              <span class="approach-flow__num" aria-hidden="true">2</span>
+              <span class="approach-flow__label">Analyze</span>
+              <span class="approach-flow__arrow" aria-hidden="true">→</span>
+            </li>
+            <li>
+              <span class="approach-flow__num" aria-hidden="true">3</span>
+              <span class="approach-flow__label">Select</span>
+              <span class="approach-flow__arrow" aria-hidden="true">→</span>
+            </li>
+            <li>
+              <span class="approach-flow__num" aria-hidden="true">4</span>
+              <span class="approach-flow__label">Integrate</span>
+              <span class="approach-flow__arrow" aria-hidden="true">→</span>
+            </li>
+            <li>
+              <span class="approach-flow__num" aria-hidden="true">5</span>
+              <span class="approach-flow__label">Optimize</span>
+            </li>
+          </ol>
+          <p>N-TEX's broad machinery portfolio allows manufacturers to evaluate solutions across different stages of their production process.</p>
+          <div class="better-approach__cta">
+            <a href="#contact-cta" class="btn btn--primary">Get My Machinery Recommendation</a>
           </div>
-          <div class="process-step reveal reveal-delay-2">
-            <div class="process-step__num" aria-hidden="true">2</div>
-            <div>
-              <h3>Technical Evaluation</h3>
-              <p>The N-TEX technical team reviews your full production context — not just the machine type you have enquired about. This evaluation considers how the recommended machinery will interact with your existing line, your material properties and your throughput targets.</p>
-            </div>
-          </div>
-          <div class="process-step reveal reveal-delay-4">
-            <div class="process-step__num" aria-hidden="true">3</div>
-            <div>
-              <h3>Application-Appropriate Recommendation</h3>
-              <p>Based on the evaluation, N-TEX provides a machinery recommendation matched to your specific application. Where standard configurations are not the right fit, customised options are discussed. You receive a recommendation grounded in process logic, not catalogue selection.</p>
-            </div>
-          </div>
-        </div>
-        <div class="process-cta reveal reveal-delay-3">
-          <a href="#contact-cta" class="btn btn--primary">Get My Machinery Recommendation</a>
         </div>
       </div>
     </section>
 
-    <!-- ─── TRUST SIGNALS ─── -->
+    <!-- ─── QUALITY & ENGINEERING ─── -->
     <section id="trust-signals" aria-labelledby="trust-heading">
       <div class="container">
         <div class="trust-header">
-          <p class="kicker reveal" style="justify-content:center;">Track Record</p>
-          <h2 id="trust-heading" class="section-heading reveal reveal-delay-1" style="text-align:center;">N-TEX: Application Experience Built Over Decades</h2>
+          <p class="kicker reveal" style="justify-content:center;">Quality &amp; Engineering</p>
+          <h2 id="trust-heading" class="section-heading reveal reveal-delay-1" style="text-align:center;">Built Around Quality. Developed Through Experience.</h2>
+          <div class="section-body reveal reveal-delay-2" style="margin:0 auto;">
+            <p>N-TEX describes its quality approach as combining in-house testing, quality-control processes, updated standards and testing technologies to maintain consistent product quality.</p>
+            <p>The company also identifies its core values as:</p>
+          </div>
         </div>
-        <div class="trust-grid">
+        <div class="trust-grid trust-grid--three">
           <div class="trust-card reveal">
             <div class="trust-card__icon" aria-hidden="true">
               <svg viewBox="0 0 20 20" fill="none"><path d="M10 2l1.5 4.5H16l-3.5 2.5 1.5 4.5L10 11l-4 2.5 1.5-4.5L4 6.5h4.5L10 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
             </div>
-            <h3>Group Heritage Since 1972</h3>
-            <p>Engineering and application knowledge accumulated since 1972 across packaging, textile and processing sectors.</p>
+            <h3>New-Age</h3>
+            <p>Embracing evolving manufacturing technologies.</p>
           </div>
           <div class="trust-card reveal reveal-delay-1">
             <div class="trust-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M2 10h16M10 2a14 14 0 0 1 0 16M10 2a14 14 0 0 0 0 16" stroke="currentColor" stroke-width="1.5"/></svg>
+              <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="8" width="14" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M7 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.5"/></svg>
             </div>
-            <h3>International Export Activity</h3>
-            <p>Machinery supplied to manufacturers internationally across diverse production environments.</p>
+            <h3>Trusted</h3>
+            <p>Building long-term relationships through dependable solutions.</p>
           </div>
           <div class="trust-card reveal reveal-delay-2">
             <div class="trust-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="8" width="14" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M7 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.5"/></svg>
+              <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M2 10h16M10 2a14 14 0 0 1 0 16M10 2a14 14 0 0 0 0 16" stroke="currentColor" stroke-width="1.5"/></svg>
             </div>
-            <h3>10 to 200 Tons and Above</h3>
-            <p>Bale press range matching press specification to material type and production volume.</p>
-          </div>
-          <div class="trust-card reveal reveal-delay-3">
-            <div class="trust-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 20 20" fill="none"><rect x="2" y="5" width="16" height="11" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M6 5V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v1M7 10h6M7 13h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </div>
-            <h3>Multiple Colour Configurations</h3>
-            <p>Flexographic printing machinery in multiple colour configurations across HDPE, PP, jute, corrugated and multiwall paper substrates.</p>
-          </div>
-          <div class="trust-card reveal reveal-delay-4">
-            <div class="trust-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 20 20" fill="none"><path d="M10 2l2 5h5l-4 3 1.5 5L10 13l-4.5 2L7 10 3 7h5L10 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-            </div>
-            <h3>In-House Testing &amp; QC</h3>
-            <p>Quality-control processes and in-house testing before machinery despatch, supporting reliable performance from day one.</p>
+            <h3>Experienced</h3>
+            <p>Applying decades of industry experience to machinery development.</p>
           </div>
         </div>
+        <p class="section-body reveal reveal-delay-1" style="margin:2.5rem auto 0;text-align:center;">N-TEX's website states that the group has roots going back to 1972, with international export activity.</p>
         <div class="trust-image-row reveal reveal-delay-2">
           <img src="assets/quality-control.jpg" alt="Engineer conducting in-house quality control inspection on industrial machinery components" loading="lazy" width="1200" height="675">
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CUSTOMIZED MACHINERY ─── -->
+    <section id="customized-machinery" aria-labelledby="custom-heading">
+      <div class="container">
+        <div class="approach-grid">
+          <div class="approach-content">
+            <p class="kicker reveal">Customized Machinery</p>
+            <h2 id="custom-heading" class="section-heading reveal reveal-delay-1">Your Production Is Different. Your Machine Can Be Too.</h2>
+            <div class="section-body reveal reveal-delay-2">
+              <p>Not every production line operates under identical conditions.</p>
+              <p>Material type, product dimensions, output requirements, automation level and process layout can influence machine selection.</p>
+              <p>That's why N-TEX provides customized solutions for applicable machinery requirements.</p>
+            </div>
+          </div>
+          <div>
+            <div class="section-body reveal reveal-delay-2">
+              <h3 class="sub-heading" style="margin-top:0;">Tell Us About Your Process</h3>
+              <p>Share:</p>
+            </div>
+            <div class="approach-six reveal reveal-delay-3" style="margin-top:1rem;">
+              <div class="approach-item">Material type</div>
+              <div class="approach-item">Product/application</div>
+              <div class="approach-item">Required output</div>
+              <div class="approach-item">Product dimensions</div>
+              <div class="approach-item">Current production method</div>
+              <div class="approach-item">Automation requirement</div>
+              <div class="approach-item">Existing machinery</div>
+              <div class="approach-item">Specific production challenge</div>
+            </div>
+            <div class="section-body reveal reveal-delay-4" style="margin-top:1.5rem;">
+              <p>Our team can help identify the appropriate machinery configuration.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── 7 QUESTIONS BEFORE YOU INVEST ─── -->
+    <section id="investment-questions" aria-labelledby="questions-heading">
+      <div class="container">
+        <div class="diff-header">
+          <p class="kicker reveal">Decision-Making</p>
+          <h2 id="questions-heading" class="section-heading reveal reveal-delay-1">Before You Invest in Machinery, Ask These 7 Questions</h2>
+        </div>
+        <div class="diff-grid">
+          <div class="diff-card reveal">
+            <div class="diff-num" aria-hidden="true">01</div>
+            <h3>What is my biggest production bottleneck?</h3>
+          </div>
+          <div class="diff-card reveal reveal-delay-1">
+            <div class="diff-num" aria-hidden="true">02</div>
+            <h3>Where am I losing time or material?</h3>
+          </div>
+          <div class="diff-card reveal reveal-delay-2">
+            <div class="diff-num" aria-hidden="true">03</div>
+            <h3>Is the current process too dependent on manual labour?</h3>
+          </div>
+          <div class="diff-card reveal reveal-delay-1">
+            <div class="diff-num" aria-hidden="true">04</div>
+            <h3>What production capacity do I actually need?</h3>
+          </div>
+          <div class="diff-card reveal reveal-delay-2">
+            <div class="diff-num" aria-hidden="true">05</div>
+            <h3>What level of automation makes sense for my operation?</h3>
+          </div>
+          <div class="diff-card reveal reveal-delay-3">
+            <div class="diff-num" aria-hidden="true">06</div>
+            <h3>Will the new machine integrate with my existing process?</h3>
+          </div>
+          <div class="diff-card reveal" style="grid-column:1 / -1;">
+            <div class="diff-num" aria-hidden="true">07</div>
+            <h3>Can the machine support future production growth?</h3>
+          </div>
+        </div>
+        <div class="process-cta reveal reveal-delay-2">
+          <h3 class="sub-heading" style="margin:0 0 1.25rem;">Need Help Answering These Questions?</h3>
+          <a href="#contact-cta" class="btn btn--primary">Talk to an N-TEX Technical Expert</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── N-TEX DIFFERENTIATOR ─── -->
+    <section id="production-solutions" aria-labelledby="solutions-diff-heading">
+      <div class="container--narrow">
+        <div class="process-header" style="margin-bottom:0;">
+          <p class="kicker reveal" style="justify-content:center;">The N-TEX Differentiator</p>
+          <h2 id="solutions-diff-heading" class="section-heading reveal reveal-delay-1">From Machinery Selection to Production Solutions</h2>
+          <div class="section-body reveal reveal-delay-2" style="text-align:left;margin:0 auto;">
+            <p>N-TEX isn't positioned simply around individual machines.</p>
+            <p>Its portfolio covers multiple stages of industrial production—from printing and cutting to winding, conversion and baling.</p>
+            <p>That broader perspective can help manufacturers evaluate machinery based on the complete application rather than an isolated machine.</p>
+          </div>
+        </div>
+        <div class="approach-six reveal reveal-delay-3">
+          <div class="approach-item">Your material.</div>
+          <div class="approach-item">Your process.</div>
+          <div class="approach-item">Your production target.</div>
+          <div class="approach-item">Your machinery solution.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── FAQ ─── -->
+    <section id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="diff-header">
+          <p class="kicker reveal">FAQ</p>
+          <h2 id="faq-heading" class="section-heading reveal reveal-delay-1">Frequently Asked Questions</h2>
+        </div>
+        <div class="diff-grid">
+          <div class="diff-card reveal">
+            <h3>What industries does N-TEX serve?</h3>
+            <p>N-TEX provides machinery for applications across woven sacks, FIBC, tarpaulin, jute, corrugation, plastic, protective film, textile, non-woven, paper bags and agriculture.</p>
+          </div>
+          <div class="diff-card reveal reveal-delay-1">
+            <h3>What types of machinery does N-TEX manufacture?</h3>
+            <p>Its portfolio includes flexographic printing machines, cutting machines, winding machines, bag conversion machinery, bale presses, cheese pipe straighteners and other application-specific machinery.</p>
+          </div>
+          <div class="diff-card reveal reveal-delay-2">
+            <h3>Does N-TEX provide customized machinery?</h3>
+            <p>Yes. N-TEX indicates that customized solutions are available for applicable machine requirements.</p>
+          </div>
+          <div class="diff-card reveal reveal-delay-1">
+            <h3>What capacity options are available for bale presses?</h3>
+            <p>N-TEX lists bale press models from 10 tons to 200 tons and above, depending on application and configuration.</p>
+          </div>
+          <div class="diff-card reveal reveal-delay-2">
+            <h3>Can N-TEX help with machine selection?</h3>
+            <p>The company's stated approach is to understand customer requirements and provide machinery suited to the application.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -1724,12 +2106,18 @@
       <div class="container">
         <div class="contact-layout">
           <div class="contact-intro">
-            <p class="kicker reveal">Start the Conversation</p>
-            <h2 id="contact-heading" class="section-heading reveal reveal-delay-1">Talk to Our Technical Team</h2>
+            <p class="kicker reveal">Talk to Our Technical Team</p>
+            <h2 id="contact-heading" class="section-heading reveal reveal-delay-1">Have a Production Challenge?</h2>
             <div class="section-body reveal reveal-delay-2">
-              <p>If you are evaluating machinery for a specific production challenge, the most useful starting point is a direct technical conversation — not a brochure.</p>
-              <p>Submit an enquiry and tell us about your material, your application, your production volume, your automation requirements and the challenge you are working to resolve. The N-TEX technical team will review your production context and come back to you with an application-focused response.</p>
-              <p>You are not committing to a purchase by making an enquiry. You are starting a process that puts your production requirements at the centre of the machinery evaluation — which is where they should be.</p>
+              <p>Don't start with a machine.</p>
+              <p>Start with the problem.</p>
+              <p>Tell us what you manufacture, what material you process and where your production is facing challenges.</p>
+              <p>Our team can help you identify the machinery solution that fits your application.</p>
+              <h3 class="sub-heading">Discuss Your Requirement</h3>
+            </div>
+            <div class="page-hero-actions reveal reveal-delay-3" style="margin-top:0.5rem;">
+              <a href="#contact-form" class="btn btn--primary">Request a Technical Consultation</a>
+              <a href="#machinery-overview" class="btn btn--secondary">Explore All Machinery</a>
             </div>
             <div class="contact-details reveal reveal-delay-3">
               <div class="contact-detail">
@@ -1737,42 +2125,60 @@
                 <a href="mailto:sales1@ntex.in">sales1@ntex.in</a>
               </div>
             </div>
-            <div class="contact-promise reveal reveal-delay-4">
-              Once your enquiry is received, the N-TEX technical team will review the details you have provided and respond to discuss your requirement in full. Where a consultation call or further information exchange is needed before a recommendation is appropriate, that will be the next step.
-            </div>
           </div>
           <div class="contact-form-wrap reveal reveal-delay-2">
-            <h3 style="font-family:var(--font-display);font-size:1.1875rem;font-weight:700;color:var(--brand-fg);margin-bottom:1.5rem;">Request a Technical Consultation</h3>
+            <h3 style="font-family:var(--font-display);font-size:1.1875rem;font-weight:700;color:var(--brand-fg);margin-bottom:0.5rem;">Let's Understand Your Requirement</h3>
+            <p style="font-size:0.9375rem;color:var(--text-secondary);margin-bottom:1.5rem;">Get in touch with our technical team.</p>
             <form id="contact-form" novalidate>
               <div class="form-row">
                 <div class="form-group">
-                  <label for="contact-name">Name</label>
-                  <input type="text" id="contact-name" name="name" placeholder="Your name" autocomplete="name" required>
+                  <label for="contact-name">Name*</label>
+                  <input type="text" id="contact-name" name="name" autocomplete="name" required>
                 </div>
                 <div class="form-group">
-                  <label for="contact-email">Email</label>
-                  <input type="email" id="contact-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+                  <label for="contact-company">Company Name*</label>
+                  <input type="text" id="contact-company" name="company" autocomplete="organization" required>
                 </div>
               </div>
               <div class="form-row">
                 <div class="form-group">
-                  <label for="contact-phone">Phone</label>
-                  <input type="tel" id="contact-phone" name="phone" placeholder="+91 ..." autocomplete="tel">
+                  <label for="contact-email">Business Email*</label>
+                  <input type="email" id="contact-email" name="email" autocomplete="email" required>
                 </div>
                 <div class="form-group">
-                  <label for="contact-company">Company</label>
-                  <input type="text" id="contact-company" name="company" placeholder="Your company" autocomplete="organization">
+                  <label for="contact-phone">Phone / WhatsApp*</label>
+                  <input type="tel" id="contact-phone" name="phone" autocomplete="tel" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-country">Country*</label>
+                  <input type="text" id="contact-country" name="country" autocomplete="country-name" required>
+                </div>
+                <div class="form-group">
+                  <label for="contact-industry">Industry / Application*</label>
+                  <input type="text" id="contact-industry" name="industry" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-material">Material Being Processed*</label>
+                  <input type="text" id="contact-material" name="material" required>
+                </div>
+                <div class="form-group">
+                  <label for="contact-capacity">Required Production Capacity*</label>
+                  <input type="text" id="contact-capacity" name="capacity" required>
                 </div>
               </div>
               <div class="form-group">
-                <label for="contact-message">Your production challenge</label>
-                <textarea id="contact-message" name="message" placeholder="Describe your material, application, production volume, automation needs and the challenge you are trying to solve…" required></textarea>
+                <label for="contact-message">Tell Us About Your Requirement*</label>
+                <textarea id="contact-message" name="message" required></textarea>
               </div>
               <div class="form-submit">
-                <button type="submit" class="btn btn--primary">Talk to Our Technical Team</button>
+                <button type="submit" class="btn btn--primary">Get My Machinery Recommendation</button>
               </div>
               <div id="form-success" class="form-message success" role="alert" aria-live="polite" style="display:none;">
-                Thank you. Your enquiry has been received. The N-TEX technical team will review your production context and be in touch shortly.
+                Thank you. Your enquiry has been received. Our technical team will be in touch shortly.
               </div>
               <div id="form-error" class="form-message error" role="alert" aria-live="polite" style="display:none;">
                 Something went wrong. Please try again or email us directly at sales1@ntex.in.
@@ -1863,8 +2269,23 @@
           const phone = document.getElementById('contact-phone');
           const company = document.getElementById('contact-company');
           const message = document.getElementById('contact-message');
+          const country = document.getElementById('contact-country');
+          const industry = document.getElementById('contact-industry');
+          const material = document.getElementById('contact-material');
+          const capacity = document.getElementById('contact-capacity');
 
           if (!name || !email || !message) return;
+          if (!form.checkValidity()) { form.reportValidity(); return; }
+
+          // Extra requirement fields travel inside the message so the lead keeps them
+          const details = [
+            ['Country', country],
+            ['Industry / Application', industry],
+            ['Material Being Processed', material],
+            ['Required Production Capacity', capacity]
+          ].filter(d => d[1] && d[1].value.trim())
+           .map(d => d[0] + ': ' + d[1].value.trim());
+          const fullMessage = details.concat(['', message.value.trim()]).join('\n').trim();
 
           if (successEl) successEl.style.display = 'none';
           if (errorEl) errorEl.style.display = 'none';
@@ -1881,7 +2302,7 @@
                 email: email.value.trim(),
                 phone: phone ? phone.value.trim() : '',
                 company: company ? company.value.trim() : '',
-                message: message.value.trim()
+                message: fullMessage
               })
             });
 
@@ -1902,7 +2323,7 @@
               errorEl.style.display = 'block';
             }
           } finally {
-            if (btn) { btn.disabled = false; btn.textContent = 'Talk to Our Technical Team'; }
+            if (btn) { btn.disabled = false; btn.textContent = 'Get My Machinery Recommendation'; }
           }
         });
       } catch (e) {}
@@ -2094,7 +2515,7 @@
         <div id="footer-brand-logo">
           <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/n-tex.png" alt="N-TEX" />
         </div>
-        <p id="footer-tagline">Precision textile machinery, engineered for India's most demanding mills.</p>
+        <p id="footer-tagline">Machinery That Solves Production Challenges</p>
         <div id="footer-contact-block">
           <div class="footer-contact-item">
             <span class="footer-contact-icon">
@@ -2110,18 +2531,19 @@
         <ul role="list">
           <li><a href="#home">Home</a></li>
           <li><a href="#problem-statement">Challenges</a></li>
-          <li><a href="#approach">Our Approach</a></li>
+          <li><a href="#approach">Why N-TEX</a></li>
+          <li><a href="#machinery-flexographic">Solutions</a></li>
           <li><a href="#machinery-overview">Machinery</a></li>
-          <li><a href="#who-we-serve">Who We Serve</a></li>
-          <li><a href="#differentiators">Why N-TEX</a></li>
-          <li><a href="#consultation-process">How It Works</a></li>
-          <li><a href="#trust-signals">Our Track Record</a></li>
+          <li><a href="#who-we-serve">Industries</a></li>
+          <li><a href="#differentiators">Machine Selection</a></li>
+          <li><a href="#trust-signals">Quality</a></li>
+          <li><a href="#faq">FAQ</a></li>
         </ul>
       </div>
 
       <div id="footer-cta-col">
         <h4>Get Started</h4>
-        <p>Ready to modernize your production line? Let's talk specifics.</p>
+        <p>Have a Production Challenge? Don't start with a machine. Start with the problem.</p>
         <a id="footer-cta-btn" href="#contact-cta">Talk to Us</a>
       </div>
 
