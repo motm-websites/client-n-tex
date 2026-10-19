@@ -2577,23 +2577,33 @@
   </script><footer id="footer">
   <style>
     #footer {
-      background: #0a0f14;
-      color: rgba(255,255,255,0.72);
+      --ft-bg: #eef2f6;
+      --ft-steel: #14212c;
+      --ft-text: #111111;
+      --ft-body: #4a5561;
+      --ft-link: #26313c;
+      --ft-muted: #5d6873;
+      --ft-line: #d3dbe3;
+      --ft-accent: #0070a8;
+      background-color: var(--ft-bg);
+      color: var(--ft-body);
       font-family: var(--font-body, 'Inter', system-ui, sans-serif);
       font-size: 0.875rem;
       line-height: 1.6;
-      padding: 4rem 2rem 2rem;
+      padding: 4.5rem 2rem 2rem;
       position: relative;
       background-image:
-        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-      background-size: 48px 48px;
+        linear-gradient(rgba(20,33,44,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(20,33,44,0.045) 1px, transparent 1px),
+        linear-gradient(180deg, #f6f8fa 0%, var(--ft-bg) 60%);
+      background-size: 48px 48px, 48px 48px, 100% 100%;
+      border-top: 1px solid var(--ft-line);
     }
     #footer::before {
       content: '';
       position: absolute; top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, var(--brand-accent, #0086c6), transparent);
+      height: 4px;
+      background: linear-gradient(90deg, var(--ft-steel) 0%, var(--brand-accent, #0086c6) 35%, var(--brand-accent, #0086c6) 65%, var(--ft-steel) 100%);
     }
     #footer-inner {
       max-width: 1280px;
@@ -2606,10 +2616,11 @@
       gap: 1.5rem 3rem;
       flex-wrap: wrap;
       padding: 2.25rem 2.5rem;
-      margin-bottom: 3.5rem;
-      border: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 3.75rem;
       border-radius: 12px;
-      background: linear-gradient(120deg, rgba(0,134,198,0.28), rgba(0,134,198,0.04) 65%), #0f171f;
+      border-left: 4px solid var(--brand-accent, #0086c6);
+      background: linear-gradient(120deg, rgba(0,134,198,0.30), rgba(0,134,198,0.04) 65%), var(--ft-steel);
+      box-shadow: 0 18px 40px -24px rgba(20,33,44,0.55);
     }
     #footer-cta-band h3 {
       font-family: var(--font-display, 'Manrope', system-ui, sans-serif);
@@ -2621,7 +2632,7 @@
     }
     #footer-cta-band p {
       font-size: 0.9375rem;
-      color: rgba(255,255,255,0.68);
+      color: rgba(255,255,255,0.75);
       margin: 0;
     }
     #footer-cta-actions {
@@ -2635,36 +2646,38 @@
       grid-template-columns: 1.5fr 0.8fr 1.1fr 1.4fr;
       gap: 3rem;
       padding-bottom: 3rem;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid var(--ft-line);
     }
     #footer-brand {}
     #footer-brand-logo {
       display: flex;
       align-items: center;
       margin-bottom: 1.25rem;
-      height: 36px;
+      height: 48px;
     }
     #footer-brand-logo img {
-      height: 36px;
-      width: auto;
-      max-width: 140px;
-      object-fit: contain;
-      filter: brightness(0) invert(1);
-      opacity: 0.9;
+      /* The source PNG carries ~21% transparent padding top and bottom;
+         object-fit: cover trims it so the mark itself renders at full size. */
+      width: 200px;
+      height: 48px;
+      max-width: 100%;
+      object-fit: cover;
+      object-position: left center;
+      margin-left: -7px; /* offset the PNG’s built-in left padding so the mark aligns with the text */
     }
     #footer-tagline {
       font-family: var(--font-display, 'Manrope', system-ui, sans-serif);
-      font-size: 1rem;
+      font-size: 1.0625rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--ft-text);
       max-width: 26ch;
       line-height: 1.45;
       margin: 0 0 0.75rem;
     }
     #footer-about {
-      font-size: 0.865rem;
-      color: rgba(255,255,255,0.55);
-      max-width: 40ch;
+      font-size: 0.875rem;
+      color: var(--ft-body);
+      max-width: 42ch;
       line-height: 1.7;
       margin: 0 0 1.5rem;
     }
@@ -2677,16 +2690,16 @@
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      color: rgba(255,255,255,0.6);
+      color: var(--ft-body);
       font-size: 0.83rem;
     }
     .footer-contact-item a {
-      color: rgba(255,255,255,0.72);
+      color: var(--ft-link);
       text-decoration: none;
       transition: color 0.2s ease;
     }
     .footer-contact-item a:hover {
-      color: var(--brand-accent, #0086c6);
+      color: var(--ft-accent);
     }
     .footer-contact-icon {
       display: inline-flex;
@@ -2695,16 +2708,24 @@
       width: 18px;
       height: 18px;
       flex-shrink: 0;
-      opacity: 0.5;
+      opacity: 0.6;
     }
     .footer-col h4 {
+      position: relative;
       font-family: var(--font-display, 'Manrope', system-ui, sans-serif);
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.38);
-      margin: 0 0 1.1rem;
+      color: var(--ft-muted);
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.6rem;
+    }
+    .footer-col h4::after {
+      content: '';
+      position: absolute; left: 0; bottom: 0;
+      width: 28px; height: 2px;
+      background: var(--brand-accent, #0086c6);
     }
     .footer-col ul.footer-links {
       list-style: none;
@@ -2712,17 +2733,18 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.5rem;
     }
     .footer-col ul.footer-links a {
-      color: rgba(255,255,255,0.62);
+      color: var(--ft-link);
       text-decoration: none;
-      font-size: 0.865rem;
-      transition: color 0.2s ease;
+      font-size: 0.875rem;
+      transition: color 0.2s ease, transform 0.2s ease;
       display: inline-block;
     }
     .footer-col ul.footer-links a:hover {
-      color: var(--brand-accent, #0086c6);
+      color: var(--ft-accent);
+      transform: translateX(2px);
     }
     .footer-chips {
       list-style: none;
@@ -2734,15 +2756,15 @@
     }
     .footer-chips li {
       padding: 0.28rem 0.7rem;
-      border: 1px solid rgba(255,255,255,0.12);
+      border: 1px solid #c8d4e0;
       border-radius: 999px;
       font-size: 0.78rem;
-      color: rgba(255,255,255,0.62);
-      background: rgba(255,255,255,0.03);
+      color: var(--ft-link);
+      background: rgba(255,255,255,0.65);
     }
     .footer-more,
     #footer-top-link {
-      color: var(--brand-accent, #0086c6);
+      color: var(--ft-accent);
       text-decoration: none;
       font-size: 0.83rem;
       font-weight: 500;
@@ -2750,7 +2772,7 @@
     }
     .footer-more:hover,
     #footer-top-link:hover {
-      color: #ffffff;
+      color: var(--ft-steel);
     }
     #footer-cta-btn,
     #footer-cta-mail {
@@ -2798,8 +2820,8 @@
       flex-wrap: wrap;
     }
     #footer-legal {
-      font-size: 0.78rem;
-      color: rgba(255,255,255,0.32);
+      font-size: 0.8rem;
+      color: var(--ft-muted);
       margin: 0;
     }
     #footer-accent-bar {
@@ -2808,7 +2830,6 @@
       height: 6px;
       border-radius: 50%;
       background: var(--brand-accent, #0086c6);
-      opacity: 0.7;
       vertical-align: middle;
       margin: 0 0.4rem;
     }
@@ -2828,16 +2849,23 @@
     }
     @media (max-width: 560px) {
       #footer {
-        padding: 3rem 1.25rem 1.75rem;
+        padding: 3.25rem 1.25rem 1.75rem;
       }
       #footer-cta-band {
         padding: 1.75rem 1.5rem;
-        margin-bottom: 2.5rem;
+        margin-bottom: 2.75rem;
       }
       #footer-cta-actions,
       #footer-cta-btn,
       #footer-cta-mail {
         width: 100%;
+      }
+      #footer-brand-logo {
+        height: 44px;
+      }
+      #footer-brand-logo img {
+        width: 184px;
+        height: 44px;
       }
       #footer-bottom {
         flex-direction: column;

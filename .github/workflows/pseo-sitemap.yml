@@ -1,0 +1,44 @@
+name: Build pSEO pages (shared header/footer + sitemap)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "pseo-pages/**"
+      - "index.html"
+      - "partials/**"
+      - "scripts/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pseo-sitemap
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Sync shared header/footer and generate pseo-sitemap.xml
+        run: npm run build
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- pseo-sitemap.xml pseo-pages; then
+            echo "pSEO pages and sitemap are up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add pseo-sitemap.xml pseo-pages
+          git commit -m "chore: sync pSEO header/footer and update pseo-sitemap.xml"
+          git pull --rebase origin main
+          git push origin HEAD:main

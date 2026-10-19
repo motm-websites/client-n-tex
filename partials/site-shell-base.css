@@ -1,0 +1,35 @@
+/* Base styles the shared header (#nav) and footer (#footer) depend on.
+   Mirrors the "Brand Tokens" and "Reset & Base" rules in index.html's <style>,
+   scoped to #nav/#footer with :where() so specificity matches index.html's bare
+   element selectors and page-specific content is left untouched.
+   Inlined into every page in pseo-pages/ by scripts/sync-site-shell.mjs. */
+:root {
+  --brand-bg: #ffffff;
+  --brand-fg: #111111;
+  --brand-accent: #0086c6;
+  --brand-accent-2: #777777;
+  --font-display: 'Manrope', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+body { margin: 0; overflow-x: clip; }
+:where(#nav, #footer) {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--brand-fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+:where(#nav, #footer), :where(#nav, #footer) *, :where(#nav, #footer) *::before, :where(#nav, #footer) *::after {
+  box-sizing: border-box; margin: 0; padding: 0;
+}
+:where(#nav, #footer) :where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+:where(#nav, #footer) :where(img, svg, video) { max-width: 100%; height: auto; display: block; }
+:where(#nav, #footer) a { color: inherit; text-decoration: none; }
+:where(#nav, #footer) :where(ul, ol) { list-style: none; }
+:where(#nav, #footer) button { cursor: pointer; border: none; background: none; font: inherit; }

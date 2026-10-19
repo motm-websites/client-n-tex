@@ -1,5 +1,5 @@
-
 User-agent: *
 Allow: /
 
 Sitemap: https://ntex.co.in/sitemap.xml
+Sitemap: https://ntex.co.in/pseo-sitemap.xml
