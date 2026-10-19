@@ -2523,15 +2523,7 @@
           if (!name || !email || !message) return;
           if (!form.checkValidity()) { form.reportValidity(); return; }
 
-          // Extra requirement fields travel inside the message so the lead keeps them
-          const details = [
-            ['Country', country],
-            ['Industry / Application', industry],
-            ['Material Being Processed', material],
-            ['Required Production Capacity', capacity]
-          ].filter(d => d[1] && d[1].value.trim())
-           .map(d => d[0] + ': ' + d[1].value.trim());
-          const fullMessage = details.concat(['', message.value.trim()]).join('\n').trim();
+          const val = (el) => (el ? el.value.trim() : '');
 
           if (successEl) successEl.style.display = 'none';
           if (errorEl) errorEl.style.display = 'none';
@@ -2544,11 +2536,15 @@
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 projectId: PROJECT_ID,
-                name: name.value.trim(),
-                email: email.value.trim(),
-                phone: phone ? phone.value.trim() : '',
-                company: company ? company.value.trim() : '',
-                message: fullMessage
+                name: val(name),
+                email: val(email),
+                phone: val(phone),
+                company: val(company),
+                country: val(country),
+                industry: val(industry),
+                material: val(material),
+                capacity: val(capacity),
+                message: val(message)
               })
             });
 
