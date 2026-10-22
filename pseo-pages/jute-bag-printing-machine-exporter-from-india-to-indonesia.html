@@ -445,7 +445,7 @@ body { margin: 0; overflow-x: clip; }
 
   <div id="nav-inner">
     <a id="nav-logo" href="/#home" aria-label="N-TEX — home">
-      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/n-tex.png" alt="N-TEX" />
+      <img src="/assets/n-tex-logo.webp" alt="N-TEX" width="600" height="240" fetchpriority="high" />
     </a>
 
     <ul id="nav-links" role="list">
@@ -945,7 +945,9 @@ body { margin: 0; overflow-x: clip; }
       transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
     #footer-cta-btn {
-      background: var(--brand-accent, #0086c6);
+      /* slightly darker than the brand accent so white text meets WCAG AA (4.66:1) */
+      background: #007bb6;
+      border-color: #007bb6;
     }
     #footer-cta-mail {
       border-color: rgba(255,255,255,0.22);
@@ -1044,7 +1046,7 @@ body { margin: 0; overflow-x: clip; }
 
       <div id="footer-brand">
         <div id="footer-brand-logo">
-          <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/n-tex.png" alt="N-TEX" />
+          <img src="/assets/n-tex-logo.webp" alt="N-TEX" width="600" height="240" />
         </div>
         <p id="footer-tagline">Machinery That Solves Production Challenges</p>
         <p id="footer-about">From woven sacks and FIBC to corrugation, jute, non-woven and textile applications, N-TEX provides industrial machinery designed to improve production efficiency, process consistency and material handling.</p>
