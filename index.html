@@ -29,9 +29,14 @@
   <link rel="canonical" href="https://ntex.co.in/">
   <link rel="icon" type="image/png" href="assets\N-tex siteicon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* Self-hosted Inter 400/500 and Manrope 700/800 — the same latin-subset files Google Fonts serves
+       (fonts.gstatic.com, v20), declared exactly as its CSS did, minus the render-blocking stylesheet request. */
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/inter-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/inter-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/fonts/manrope-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 800; font-display: swap; src: url(assets/fonts/manrope-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  </style>
 
   <style>
     /* ─── Brand Tokens ─── */
@@ -127,7 +132,7 @@
       white-space: nowrap;
     }
     .btn--primary {
-      background: var(--accent);
+      background: #007bb6; /* slightly darker than --accent so white text meets WCAG AA (4.66:1) */
       color: #fff;
     }
     .btn--primary:hover {
@@ -259,7 +264,7 @@
     }
     .page-hero-bg {
       position: absolute; inset: 0;
-      background-image: url('assets/hero-industrial-machinery.jpg');
+      background-image: url('assets/hero-industrial-machinery.webp');
       background-size: cover;
       background-position: center 40%;
       z-index: 0;
@@ -1393,7 +1398,7 @@
 
   <div id="nav-inner">
     <a id="nav-logo" href="#home" aria-label="N-TEX — home">
-      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/n-tex.png" alt="N-TEX" />
+      <img src="/assets/n-tex-logo.webp" alt="N-TEX" width="600" height="240" fetchpriority="high" />
     </a>
 
     <ul id="nav-links" role="list">
@@ -1598,7 +1603,7 @@
       <div class="container">
         <div class="problem-grid">
           <div class="problem-image-col reveal">
-            <img src="assets/production-bottleneck.jpg" alt="Woven sack fabric on an industrial production line conveyor showing throughput challenges" loading="lazy" width="800" height="600">
+            <img src="assets/production-bottleneck.webp" alt="Woven sack fabric on an industrial production line conveyor showing throughput challenges" loading="lazy" width="800" height="600">
           </div>
           <div class="problem-content">
             <p class="kicker reveal">The Problem</p>
@@ -1678,7 +1683,7 @@
             </div>
           </div>          
           <div class="approach-image-col reveal reveal-delay-2">
-            <img src="assets/technical-consultation.jpg" alt="N-TEX engineers evaluating machinery specifications in a manufacturing environment" loading="lazy" width="800" height="600">
+            <img src="assets/technical-consultation.webp" alt="N-TEX engineers evaluating machinery specifications in a manufacturing environment" loading="lazy" width="800" height="600">
           </div>
         </div>
         <h3 class="sub-heading">What N-TEX Brings</h3>
@@ -2788,7 +2793,9 @@
       transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
     #footer-cta-btn {
-      background: var(--brand-accent, #0086c6);
+      /* slightly darker than the brand accent so white text meets WCAG AA (4.66:1) */
+      background: #007bb6;
+      border-color: #007bb6;
     }
     #footer-cta-mail {
       border-color: rgba(255,255,255,0.22);
@@ -2887,7 +2894,7 @@
 
       <div id="footer-brand">
         <div id="footer-brand-logo">
-          <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/n-tex.png" alt="N-TEX" />
+          <img src="/assets/n-tex-logo.webp" alt="N-TEX" width="600" height="240" />
         </div>
         <p id="footer-tagline">Machinery That Solves Production Challenges</p>
         <p id="footer-about">From woven sacks and FIBC to corrugation, jute, non-woven and textile applications, N-TEX provides industrial machinery designed to improve production efficiency, process consistency and material handling.</p>
