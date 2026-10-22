@@ -2378,26 +2378,6 @@
                   <input type="tel" id="contact-phone" name="phone" autocomplete="tel" required>
                 </div>
               </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="contact-country">Country*</label>
-                  <input type="text" id="contact-country" name="country" autocomplete="country-name" required>
-                </div>
-                <div class="form-group">
-                  <label for="contact-industry">Industry / Application*</label>
-                  <input type="text" id="contact-industry" name="industry" required>
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="contact-material">Material Being Processed*</label>
-                  <input type="text" id="contact-material" name="material" required>
-                </div>
-                <div class="form-group">
-                  <label for="contact-capacity">Required Production Capacity*</label>
-                  <input type="text" id="contact-capacity" name="capacity" required>
-                </div>
-              </div>
               <div class="form-group">
                 <label for="contact-message">Tell Us About Your Requirement*</label>
                 <textarea id="contact-message" name="message" required></textarea>
@@ -2520,10 +2500,6 @@
           const phone = document.getElementById('contact-phone');
           const company = document.getElementById('contact-company');
           const message = document.getElementById('contact-message');
-          const country = document.getElementById('contact-country');
-          const industry = document.getElementById('contact-industry');
-          const material = document.getElementById('contact-material');
-          const capacity = document.getElementById('contact-capacity');
 
           if (!name || !email || !message) return;
           if (!form.checkValidity()) { form.reportValidity(); return; }
@@ -2545,10 +2521,6 @@
                 email: val(email),
                 phone: val(phone),
                 company: val(company),
-                country: val(country),
-                industry: val(industry),
-                material: val(material),
-                capacity: val(capacity),
                 message: val(message)
               })
             });
