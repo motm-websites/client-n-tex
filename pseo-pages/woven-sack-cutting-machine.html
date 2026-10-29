@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FTLEYQFEFE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-FTLEYQFEFE');
+</script>
 <base href="https://ntex.co.in/" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -170,8 +179,46 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
 @media (max-width: 640px){a.pseo-floating-cta.pseo-floating-cta,a.pseo-floating-cta.pseo-floating-cta--right{left:1rem !important;right:1rem !important;text-align:center}}
 
 </style>
+<style id="site-shell-base">
+/* Base styles the shared header (#nav) and footer (#footer) depend on.
+   Mirrors the "Brand Tokens" and "Reset & Base" rules in index.html's <style>,
+   scoped to #nav/#footer with :where() so specificity matches index.html's bare
+   element selectors and page-specific content is left untouched.
+   Inlined into every page in pseo-pages/ by scripts/sync-site-shell.mjs. */
+:root {
+  --brand-bg: #ffffff;
+  --brand-fg: #111111;
+  --brand-accent: #0086c6;
+  --brand-accent-2: #777777;
+  --font-display: 'Manrope', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+body { margin: 0; overflow-x: clip; }
+:where(#nav, #footer) {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--brand-fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+:where(#nav, #footer), :where(#nav, #footer) *, :where(#nav, #footer) *::before, :where(#nav, #footer) *::after {
+  box-sizing: border-box; margin: 0; padding: 0;
+}
+:where(#nav, #footer) :where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+:where(#nav, #footer) :where(img, svg, video) { max-width: 100%; height: auto; display: block; }
+:where(#nav, #footer) a { color: inherit; text-decoration: none; }
+:where(#nav, #footer) :where(ul, ol) { list-style: none; }
+:where(#nav, #footer) button { cursor: pointer; border: none; background: none; font: inherit; }
+</style>
 </head>
 <body>
+<!-- site-shell:header -->
 <nav id="nav">
   <style>
     #nav {
@@ -397,24 +444,24 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
   </style>
 
   <div id="nav-inner">
-    <a id="nav-logo" href="#home" aria-label="N-TEX — home">
-      <img src="/assets/n-tex-logo.webp" alt="N-TEX" width="600" height="240" fetchpriority="high">
+    <a id="nav-logo" href="/#home" aria-label="N-TEX — home">
+      <img src="/assets/n-tex-logo.webp" alt="N-TEX" width="600" height="240" fetchpriority="high" />
     </a>
 
     <ul id="nav-links" role="list">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#problem-statement">Challenges</a></li>
-      <li><a href="#approach">Why N-TEX</a></li>
-      <li><a href="#machinery-flexographic">Solutions</a></li>
-      <li><a href="#machinery-overview">Machinery</a></li>
-      <li><a href="#who-we-serve">Industries</a></li>
-      <li><a href="#differentiators">Machine Selection</a></li>
-      <li><a href="#trust-signals">Quality</a></li>
-      <li><a href="#faq">FAQ</a></li>
+      <li><a href="/#home">Home</a></li>
+      <li><a href="/#problem-statement">Challenges</a></li>
+      <li><a href="/#approach">Why N-TEX</a></li>
+      <li><a href="/#machinery-flexographic">Solutions</a></li>
+      <li><a href="/#machinery-overview">Machinery</a></li>
+      <li><a href="/#who-we-serve">Industries</a></li>
+      <li><a href="/#differentiators">Machine Selection</a></li>
+      <li><a href="/#trust-signals">Quality</a></li>
+      <li><a href="/#faq">FAQ</a></li>
     </ul>
 
     <div id="nav-cta">
-      <a href="#contact-cta">Talk to Us</a>
+      <a href="/#contact-cta">Talk to Us</a>
     </div>
 
     <button type="button" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-mobile">
@@ -425,19 +472,118 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
   </div>
 
   <div id="nav-mobile" role="navigation" aria-label="Mobile navigation">
-    <a href="#home">Home</a>
-    <a href="#problem-statement">Challenges</a>
-    <a href="#approach">Why N-TEX</a>
-    <a href="#machinery-flexographic">Solutions</a>
-    <a href="#machinery-overview">Machinery</a>
-    <a href="#who-we-serve">Industries</a>
-    <a href="#differentiators">Machine Selection</a>
-    <a href="#trust-signals">Quality</a>
-    <a href="#faq">FAQ</a>
-    <a id="nav-mobile-cta" href="#contact-cta">Talk to Us</a>
+    <a href="/#home">Home</a>
+    <a href="/#problem-statement">Challenges</a>
+    <a href="/#approach">Why N-TEX</a>
+    <a href="/#machinery-flexographic">Solutions</a>
+    <a href="/#machinery-overview">Machinery</a>
+    <a href="/#who-we-serve">Industries</a>
+    <a href="/#differentiators">Machine Selection</a>
+    <a href="/#trust-signals">Quality</a>
+    <a href="/#faq">FAQ</a>
+    <a id="nav-mobile-cta" href="/#contact-cta">Talk to Us</a>
   </div>
 
-  
+  <script>
+    (function () {
+      try {
+        var nav = document.getElementById('nav');
+        var hamburger = document.getElementById('nav-hamburger');
+        var mobileMenu = document.getElementById('nav-mobile');
+
+        // Scroll shadow
+        window.addEventListener('scroll', function () {
+          if (window.scrollY > 12) {
+            nav.classList.add('scrolled');
+          } else {
+            nav.classList.remove('scrolled');
+          }
+        }, { passive: true });
+
+        // Hamburger toggle
+        if (hamburger && mobileMenu) {
+          var setMenu = function (isOpen) {
+            hamburger.classList.toggle('open', isOpen);
+            mobileMenu.classList.toggle('open', isOpen);
+            hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          };
+
+          hamburger.addEventListener('click', function () {
+            setMenu(!mobileMenu.classList.contains('open'));
+          });
+
+          // Close mobile menu on link click
+          mobileMenu.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () { setMenu(false); });
+          });
+
+          // Close on outside tap or Escape
+          document.addEventListener('click', function (e) {
+            if (mobileMenu.classList.contains('open') && !nav.contains(e.target)) setMenu(false);
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+              setMenu(false);
+              hamburger.focus();
+            }
+          });
+
+          // Reset when resizing up to desktop layout
+          window.addEventListener('resize', function () {
+            if (window.innerWidth > 860) setMenu(false);
+          });
+        }
+
+        // Smooth scroll for all in-page anchors
+        document.addEventListener('click', function (e) {
+          var anchor = e.target.closest('a[href^="#"]');
+          if (!anchor) return;
+          var id = anchor.getAttribute('href').slice(1);
+          if (!id) return;
+          var target = document.getElementById(id);
+          if (!target) return;
+          e.preventDefault();
+          // Measure the bar only — the mobile menu may still be mid-collapse
+          var navInner = document.getElementById('nav-inner');
+          var navHeight = navInner ? navInner.offsetHeight : 68;
+          var top = target.getBoundingClientRect().top + window.scrollY - navHeight - 8;
+          window.scrollTo({ top: top, behavior: 'smooth' });
+        });
+
+        // Active section highlight via IntersectionObserver
+        var allNavLinks = document.querySelectorAll('#nav-links a, #nav-mobile a[href^="#"]');
+        var sections = [];
+        allNavLinks.forEach(function (link) {
+          var href = link.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            var sec = document.getElementById(href.slice(1));
+            if (sec) sections.push({ el: sec, id: href.slice(1) });
+          }
+        });
+
+        if ('IntersectionObserver' in window && sections.length) {
+          var activeId = null;
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                activeId = entry.target.id;
+                allNavLinks.forEach(function (link) {
+                  var href = link.getAttribute('href');
+                  if (href === '#' + activeId) {
+                    link.classList.add('nav-active');
+                  } else {
+                    link.classList.remove('nav-active');
+                  }
+                });
+              }
+            });
+          }, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
+
+          sections.forEach(function (s) { observer.observe(s.el); });
+        }
+      } catch (e) {}
+    })();
+  </script>
 </nav>
 <main class="pseo-generated-content prose">
   <div class="pseo-hero">
@@ -604,6 +750,7 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
   
 </main>
 <script>document.querySelectorAll('.pseo-toc-nav a[href*="#"]').forEach(function(a){var h=a.getAttribute('href');a.setAttribute('href',location.pathname+location.search+h.slice(h.indexOf('#')));});</script>
+<!-- site-shell:footer -->
 <footer id="footer">
   <style>
     #footer {
@@ -914,7 +1061,7 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
         <p>Don't start with a machine. Start with the problem.</p>
       </div>
       <div id="footer-cta-actions">
-        <a id="footer-cta-btn" href="#contact-cta">Request a Technical Consultation</a>
+        <a id="footer-cta-btn" href="/#contact-cta">Request a Technical Consultation</a>
         
       </div>
     </div>
@@ -923,7 +1070,7 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
 
       <div id="footer-brand">
         <div id="footer-brand-logo">
-          <img src="/assets/n-tex-logo.webp" alt="N-TEX" width="600" height="240">
+          <img src="/assets/n-tex-logo.webp" alt="N-TEX" width="600" height="240" />
         </div>
         <p id="footer-tagline">Machinery That Solves Production Challenges</p>
         <p id="footer-about">From woven sacks and FIBC to corrugation, jute, non-woven and textile applications, N-TEX provides industrial machinery designed to improve production efficiency, process consistency and material handling.</p>
@@ -937,27 +1084,27 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
       <div id="footer-nav-col" class="footer-col">
         <h4>Navigate</h4>
         <ul class="footer-links" role="list">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#problem-statement">Challenges</a></li>
-          <li><a href="#approach">Why N-TEX</a></li>
-          <li><a href="#machinery-flexographic">Solutions</a></li>
-          <li><a href="#machinery-overview">Machinery</a></li>
-          <li><a href="#who-we-serve">Industries</a></li>
-          <li><a href="#differentiators">Machine Selection</a></li>
-          <li><a href="#trust-signals">Quality</a></li>
-          <li><a href="#faq">FAQ</a></li>
+          <li><a href="/#home">Home</a></li>
+          <li><a href="/#problem-statement">Challenges</a></li>
+          <li><a href="/#approach">Why N-TEX</a></li>
+          <li><a href="/#machinery-flexographic">Solutions</a></li>
+          <li><a href="/#machinery-overview">Machinery</a></li>
+          <li><a href="/#who-we-serve">Industries</a></li>
+          <li><a href="/#differentiators">Machine Selection</a></li>
+          <li><a href="/#trust-signals">Quality</a></li>
+          <li><a href="/#faq">FAQ</a></li>
         </ul>
       </div>
 
       <div id="footer-machinery-col" class="footer-col">
         <h4>Machinery</h4>
         <ul class="footer-links" role="list">
-          <li><a href="#machinery-flexographic">Flexographic Printing Machines</a></li>
-          <li><a href="#machinery-cutting">Cutting Machines</a></li>
-          <li><a href="#machinery-winding">Winding Machines</a></li>
-          <li><a href="#machinery-bale-press">Bale Presses</a></li>
-          <li><a href="#customized-machinery">Customized Machinery</a></li>
-          <li><a href="#machinery-overview">All Machinery</a></li>
+          <li><a href="/#machinery-flexographic">Flexographic Printing Machines</a></li>
+          <li><a href="/#machinery-cutting">Cutting Machines</a></li>
+          <li><a href="/#machinery-winding">Winding Machines</a></li>
+          <li><a href="/#machinery-bale-press">Bale Presses</a></li>
+          <li><a href="/#customized-machinery">Customized Machinery</a></li>
+          <li><a href="/#machinery-overview">All Machinery</a></li>
         </ul>
       </div>
 
@@ -976,20 +1123,27 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
           <li>Paper Bags</li>
           <li>Agriculture</li>
         </ul>
-        <a class="footer-more" href="#who-we-serve">View all industries →</a>
+        <a class="footer-more" href="/#who-we-serve">View all industries &rarr;</a>
       </div>
 
     </div>
 
     <div id="footer-bottom">
       <p id="footer-legal">
-        © <span id="footer-year">2025</span> N-TEX.<span id="footer-accent-bar" aria-hidden="true"></span>All rights reserved.
+        &copy; <span id="footer-year">2025</span> N-TEX.<span id="footer-accent-bar" aria-hidden="true"></span>All rights reserved.
       </p>
-      <a id="footer-top-link" href="#home">Back to top ↑</a>
+      <a id="footer-top-link" href="/pseo-pages/woven-sack-cutting-machine.html#top">Back to top &uarr;</a>
     </div>
   </div>
 
-  
+  <script>
+    (function () {
+      try {
+        var y = document.getElementById('footer-year');
+        if (y) y.textContent = new Date().getFullYear();
+      } catch (e) {}
+    })();
+  </script>
 </footer>
 </body>
 </html>
