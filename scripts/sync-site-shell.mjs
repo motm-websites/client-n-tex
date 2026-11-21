@@ -125,6 +125,13 @@ for (const file of files) {
   }
   html = cleaned;
 
+  // Descriptive text for the publisher's generic end-of-article CTA (same link, same styling).
+  // &#8209; is a non-breaking hyphen so "N-TEX" never splits across lines on phones.
+  html = html.replace(
+    /(<a class="pseo-cta-button" href="\/#contact-form">)(?:Learn more|Discuss Your Requirements with N-TEX)(<\/a>)/,
+    "$1Discuss Your Requirements with N&#8209;TEX$2"
+  );
+
   html = html.replace(/\n/g, eol);
   if (html !== original) {
     writeFileSync(path, html);
