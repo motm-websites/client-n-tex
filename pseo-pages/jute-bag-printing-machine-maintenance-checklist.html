@@ -1554,6 +1554,52 @@ body { margin: 0; overflow-x: clip; }
     #nav-mobile-cta:hover {
       opacity: 0.88;
     }
+    #nav-lang-wrap {
+      position: relative;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      height: 34px;
+      margin-left: -1.25rem;
+      padding: 0 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--brand-fg, #111111);
+      border: 1px solid rgba(0,0,0,0.15);
+      border-radius: 8px;
+      transition: border-color 0.2s ease;
+    }
+    #nav-lang-wrap::after {
+      content: '';
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 5px solid currentColor;
+    }
+    #nav-lang-wrap:hover,
+    #nav-lang-wrap:focus-within {
+      border-color: var(--brand-accent, #0086c6);
+    }
+    #nav-lang-wrap:focus-within {
+      outline: 2px solid var(--brand-accent, #0086c6);
+      outline-offset: 2px;
+    }
+    /* Native select sits invisibly over the badge: the full language list opens on click/tap. */
+    #nav-lang {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      border: 0;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    [dir="rtl"] #nav-lang-wrap {
+      margin-left: 0;
+      margin-right: -1.25rem;
+    }
     @media (max-width: 1024px) {
       #nav-links {
         gap: 0.05rem;
@@ -1563,7 +1609,12 @@ body { margin: 0; overflow-x: clip; }
         font-size: 0.73rem;
       }
     }
-    @media (max-width: 860px) {
+    @media (max-width: 1280px) {
+      html:not([lang="en"]) #nav-links a {
+        padding: 0.4rem 0.45rem;
+      }
+    }
+    @media (max-width: 1180px) {
       #nav-links,
       #nav-cta {
         display: none;
@@ -1573,6 +1624,14 @@ body { margin: 0; overflow-x: clip; }
       }
       #nav-mobile {
         display: flex;
+      }
+      #nav-lang-wrap {
+        margin-left: auto;
+        margin-right: -1rem;
+      }
+      [dir="rtl"] #nav-lang-wrap {
+        margin-left: -1rem;
+        margin-right: auto;
       }
     }
     @media (max-width: 480px) {
@@ -1607,6 +1666,17 @@ body { margin: 0; overflow-x: clip; }
 
     <div id="nav-cta">
       <a href="/#contact-cta">Talk to Us</a>
+    </div>
+
+    <div id="nav-lang-wrap" class="notranslate" translate="no">
+      <span id="nav-lang-code" aria-hidden="true">EN</span>
+      <select id="nav-lang" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="fr" lang="fr">Français</option>
+        <option value="ar" lang="ar">العربية</option>
+        <option value="sw" lang="sw">Kiswahili</option>
+        <option value="am" lang="am">አማርኛ</option>
+      </select>
     </div>
 
     <button type="button" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-mobile">
@@ -1675,7 +1745,7 @@ body { margin: 0; overflow-x: clip; }
 
           // Reset when resizing up to desktop layout
           window.addEventListener('resize', function () {
-            if (window.innerWidth > 860) setMenu(false);
+            if (window.innerWidth > 1180) setMenu(false);
           });
         }
 
@@ -1727,6 +1797,14 @@ body { margin: 0; overflow-x: clip; }
           sections.forEach(function (s) { observer.observe(s.el); });
         }
       } catch (e) {}
+    })();
+  </script>
+  <script>
+    // Built from location.origin so pSEO pages' <base href> can't redirect it to another host.
+    (function () {
+      var s = document.createElement('script');
+      s.src = location.origin + '/assets/i18n.js';
+      document.currentScript.parentNode.appendChild(s);
     })();
   </script>
 </nav>
