@@ -1,0 +1,456 @@
+<nav id="nav">
+  <style>
+    html {
+      scroll-padding-top: 76px;
+    }
+    @media (max-width: 480px) {
+      html {
+        scroll-padding-top: 68px;
+      }
+    }
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: var(--brand-bg, #ffffff);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    }
+    #nav.scrolled {
+      border-color: rgba(0,0,0,0.08);
+      box-shadow: 0 2px 24px rgba(0,0,0,0.07);
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    #nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    #nav-logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      height: 40px;
+    }
+    #nav-logo img {
+      height: 60px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      display: block;
+    }
+    #nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.15rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex: 1;
+      justify-content: center;
+      flex-wrap: nowrap;
+    }
+    #nav-links a {
+      display: block;
+      padding: 0.4rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      border-radius: 6px;
+      letter-spacing: 0.01em;
+      transition: color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+    #nav-links a:hover {
+      color: var(--brand-accent, #0086c6);
+      background: rgba(0,134,198,0.07);
+    }
+    #nav-links a.nav-active {
+      color: var(--brand-accent, #0086c6);
+      background: rgba(0,134,198,0.09);
+    }
+    #nav-cta {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    #nav-cta a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 1.25rem;
+      background: var(--brand-accent, #0086c6);
+      color: #ffffff;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 8px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #nav-cta a:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+    #nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      gap: 5px;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    #nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--brand-fg, #111111);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      transform-origin: center;
+    }
+    #nav-hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    #nav-hamburger.open span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    #nav-hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+    #nav-mobile {
+      display: none;
+      flex-direction: column;
+      background: var(--brand-bg, #ffffff);
+      border-top: 1px solid rgba(0,0,0,0.07);
+      /* padding: 1rem 2rem 1.5rem; */
+      gap: 0.25rem;
+      max-height: 0;
+      overflow: hidden;
+      visibility: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease, visibility 0s linear 0.35s;
+    }
+    #nav-mobile.open {
+      max-height: calc(100vh - 68px);
+      max-height: calc(100dvh - 68px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      visibility: visible;
+      padding: 1rem 2rem 1.5rem;
+      transition: max-height 0.35s ease, padding 0.35s ease, visibility 0s;
+    }
+    #nav-mobile a {
+      display: block;
+      padding: 0.75rem 0.5rem;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      border-radius: 6px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    #nav-mobile a:hover,
+    #nav-mobile a.nav-active {
+      color: var(--brand-accent, #0086c6);
+      background: rgba(0,134,198,0.07);
+    }
+    #nav-mobile-cta {
+      margin-top: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1.5rem;
+      background: var(--brand-accent, #0086c6);
+      color: #ffffff;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 8px;
+      letter-spacing: 0.02em;
+      transition: opacity 0.2s ease;
+      align-self: flex-start;
+    }
+    #nav-mobile-cta:hover {
+      opacity: 0.88;
+    }
+    #nav-lang-wrap {
+      position: relative;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      height: 34px;
+      margin-left: -1.25rem;
+      padding: 0 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--brand-fg, #111111);
+      border: 1px solid rgba(0,0,0,0.15);
+      border-radius: 8px;
+      transition: border-color 0.2s ease;
+    }
+    #nav-lang-wrap::after {
+      content: '';
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 5px solid currentColor;
+    }
+    #nav-lang-wrap:hover,
+    #nav-lang-wrap:focus-within {
+      border-color: var(--brand-accent, #0086c6);
+    }
+    #nav-lang-wrap:focus-within {
+      outline: 2px solid var(--brand-accent, #0086c6);
+      outline-offset: 2px;
+    }
+    /* Native select sits invisibly over the badge: the full language list opens on click/tap. */
+    #nav-lang {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      border: 0;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    [dir="rtl"] #nav-lang-wrap {
+      margin-left: 0;
+      margin-right: -1.25rem;
+    }
+    @media (max-width: 1024px) {
+      #nav-links {
+        gap: 0.05rem;
+      }
+      #nav-links a {
+        padding: 0.4rem 0.45rem;
+        font-size: 0.73rem;
+      }
+    }
+    @media (max-width: 1280px) {
+      html:not([lang="en"]) #nav-links a {
+        padding: 0.4rem 0.45rem;
+      }
+    }
+    @media (max-width: 1180px) {
+      #nav-links,
+      #nav-cta {
+        display: none;
+      }
+      #nav-hamburger {
+        display: flex;
+      }
+      #nav-mobile {
+        display: flex;
+      }
+      #nav-lang-wrap {
+        margin-left: auto;
+        margin-right: -1rem;
+      }
+      [dir="rtl"] #nav-lang-wrap {
+        margin-left: -1rem;
+        margin-right: auto;
+      }
+    }
+    @media (max-width: 480px) {
+      #nav-inner {
+        padding: 0 1.25rem;
+        height: 60px;
+      }
+      #nav-mobile.open {
+        max-height: calc(100vh - 60px);
+        max-height: calc(100dvh - 60px);
+        padding: 1rem 1.25rem 1.5rem;
+      }
+    }
+  </style>
+
+  <div id="nav-inner">
+    <a id="nav-logo" href="/#home" aria-label="N-TEX — home">
+      <img src="/assets/n-tex-logo.webp" alt="N-TEX" width="600" height="240" fetchpriority="high" />
+    </a>
+
+    <ul id="nav-links" role="list">
+      <li><a href="/#home">Home</a></li>
+      <li><a href="/#problem-statement">Challenges</a></li>
+      <li><a href="/#approach">Why N-TEX</a></li>
+      <li><a href="/#machinery-flexographic">Solutions</a></li>
+      <li><a href="/#machinery-overview">Machinery</a></li>
+      <li><a href="/#who-we-serve">Industries</a></li>
+      <li><a href="/#differentiators">Machine Selection</a></li>
+      <li><a href="/#trust-signals">Quality</a></li>
+      <li><a href="/#faq">FAQ</a></li>
+    </ul>
+
+    <div id="nav-cta">
+      <a href="/#contact-cta">Talk to Us</a>
+    </div>
+
+    <div id="nav-lang-wrap" class="notranslate" translate="no">
+      <span id="nav-lang-code" aria-hidden="true">EN</span>
+      <select id="nav-lang" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="fr" lang="fr">Français</option>
+        <option value="ar" lang="ar">العربية</option>
+        <option value="sw" lang="sw">Kiswahili</option>
+        <option value="am" lang="am">አማርኛ</option>
+      </select>
+    </div>
+
+    <button type="button" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-mobile">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div id="nav-mobile" role="navigation" aria-label="Mobile navigation">
+    <a href="/#home">Home</a>
+    <a href="/#problem-statement">Challenges</a>
+    <a href="/#approach">Why N-TEX</a>
+    <a href="/#machinery-flexographic">Solutions</a>
+    <a href="/#machinery-overview">Machinery</a>
+    <a href="/#who-we-serve">Industries</a>
+    <a href="/#differentiators">Machine Selection</a>
+    <a href="/#trust-signals">Quality</a>
+    <a href="/#faq">FAQ</a>
+    <a id="nav-mobile-cta" href="/#contact-cta">Talk to Us</a>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var nav = document.getElementById('nav');
+        var hamburger = document.getElementById('nav-hamburger');
+        var mobileMenu = document.getElementById('nav-mobile');
+
+        // Scroll shadow
+        window.addEventListener('scroll', function () {
+          if (window.scrollY > 12) {
+            nav.classList.add('scrolled');
+          } else {
+            nav.classList.remove('scrolled');
+          }
+        }, { passive: true });
+
+        // Hamburger toggle
+        if (hamburger && mobileMenu) {
+          var setMenu = function (isOpen) {
+            hamburger.classList.toggle('open', isOpen);
+            mobileMenu.classList.toggle('open', isOpen);
+            hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          };
+
+          hamburger.addEventListener('click', function () {
+            setMenu(!mobileMenu.classList.contains('open'));
+          });
+
+          // Close mobile menu on link click
+          mobileMenu.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () { setMenu(false); });
+          });
+
+          // Close on outside tap or Escape
+          document.addEventListener('click', function (e) {
+            if (mobileMenu.classList.contains('open') && !nav.contains(e.target)) setMenu(false);
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+              setMenu(false);
+              hamburger.focus();
+            }
+          });
+
+          // Reset when resizing up to desktop layout
+          window.addEventListener('resize', function () {
+            if (window.innerWidth > 1180) setMenu(false);
+          });
+        }
+
+        // Smooth scroll for all in-page anchors
+        document.addEventListener('click', function (e) {
+          var anchor = e.target.closest('a[href^="#"], a[href^="/#"]');
+          if (!anchor) return;
+          var hrefVal = anchor.getAttribute('href');
+          var hashIdx = hrefVal.indexOf('#');
+          var id = hashIdx === -1 ? '' : hrefVal.slice(hashIdx + 1);
+          if (!id) return;
+          var target = document.getElementById(id);
+          if (!target) return;
+          e.preventDefault();
+          // Measure the bar only — the mobile menu may still be mid-collapse
+          var navInner = document.getElementById('nav-inner');
+          var navHeight = navInner ? navInner.offsetHeight : 68;
+          var top = target.getBoundingClientRect().top + window.scrollY - navHeight - 8;
+          window.scrollTo({ top: top, behavior: 'smooth' });
+        });
+
+        // Active section highlight via IntersectionObserver
+        var allNavLinks = document.querySelectorAll('#nav-links a, #nav-mobile a[href^="#"], #nav-mobile a[href^="/#"]');
+        var sections = [];
+        allNavLinks.forEach(function (link) {
+          var href = link.getAttribute('href');
+          var hashIdx = href ? href.indexOf('#') : -1;
+          if (hashIdx !== -1) {
+            var hashId = href.slice(hashIdx + 1);
+            var sec = document.getElementById(hashId);
+            if (sec) sections.push({ el: sec, id: hashId });
+          }
+        });
+
+        if ('IntersectionObserver' in window && sections.length) {
+          var activeId = null;
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                activeId = entry.target.id;
+                allNavLinks.forEach(function (link) {
+                  var href = link.getAttribute('href');
+                  if (href === '#' + activeId || href === '/#' + activeId) {
+                    link.classList.add('nav-active');
+                  } else {
+                    link.classList.remove('nav-active');
+                  }
+                });
+              }
+            });
+          }, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
+
+          sections.forEach(function (s) { observer.observe(s.el); });
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script>
+    // Built from location.origin so pSEO pages' <base href> can't redirect it to another host.
+    (function () {
+      var s = document.createElement('script');
+      s.src = location.origin + '/assets/i18n.js';
+      document.currentScript.parentNode.appendChild(s);
+    })();
+  </script>
+</nav>
