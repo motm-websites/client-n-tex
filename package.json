@@ -2,6 +2,6 @@
   "name": "client-n-tex",
   "private": true,
   "scripts": {
-    "build": "node scripts/sync-site-shell.mjs && node scripts/generate-pseo-sitemap.mjs"
+    "build": "node scripts/sync-site-shell.mjs"
   }
 }
