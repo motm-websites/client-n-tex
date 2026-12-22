@@ -1155,6 +1155,8 @@
     .form-group textarea { resize: vertical; min-height: 110px; }
     .form-submit { margin-top: 1.25rem; }
     .form-submit .btn { width: 100%; }
+    .form-submit .form-whatsapp { display: block; margin-top: 0.75rem; text-align: center; font-size: 0.9rem; font-weight: 500; color: #0b6b5f; text-decoration: underline; text-underline-offset: 3px; }
+    .form-submit .form-whatsapp:hover { color: #054d44; }
     .form-message {
       margin-top: 1rem;
       padding: 0.875rem 1rem;
@@ -2471,8 +2473,14 @@
                 <label for="contact-message">Tell Us About Your Requirement*</label>
                 <textarea id="contact-message" name="message" required></textarea>
               </div>
+              <!-- Spam trap: hidden from people; bots that fill it get the normal success message and nothing is sent. -->
+              <div class="form-hp" aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
+                <label for="contact-website">Website</label>
+                <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
+              </div>
               <div class="form-submit">
                 <button type="submit" class="btn btn--primary">Get My Machinery Recommendation</button>
+                <a class="form-whatsapp" href="https://wa.me/919156956437?text=Hello%2C%20I%27m%20enquiring%20about%20N-TEX%20Machinery." target="_blank" rel="noopener">Or WhatsApp us: +91 91569 56437</a>
               </div>
               <div id="form-success" class="form-message success" role="alert" aria-live="polite" style="display:none;">
                 Thank you. Your enquiry has been received. Our technical team will be in touch shortly.
@@ -2598,12 +2606,25 @@
           if (successEl) successEl.style.display = 'none';
           if (errorEl) errorEl.style.display = 'none';
 
+          // Honeypot filled: a bot. Show the normal success message and send nothing.
+          const trap = document.getElementById('contact-website');
+          if (trap && trap.value) {
+            if (successEl) { successEl.style.display = 'block'; }
+            form.reset();
+            return;
+          }
+
           if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+
+          // Give up after 15 seconds; the abort lands in the catch below (existing error text).
+          const controller = typeof AbortController === 'function' ? new AbortController() : null;
+          const timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
 
           try {
             const res = await fetch('https://studio.forgegrowth.agency/api/leads', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
+              signal: controller ? controller.signal : undefined,
               body: JSON.stringify({
                 projectId: PROJECT_ID,
                 name: val(name),
@@ -2617,6 +2638,11 @@
             if (res.ok) {
               if (successEl) { successEl.style.display = 'block'; }
               form.reset();
+              try {
+                window.dataLayer = window.dataLayer || [];
+                if (typeof window.gtag !== 'function') { window.gtag = function () { window.dataLayer.push(arguments); }; }
+                window.gtag('event', 'generate_lead', { form_id: 'contact_enquiry', page_path: location.pathname });
+              } catch (_) {}
             } else {
               let errMsg = 'Something went wrong. Please try again or email us directly at sales1@ntex.in.';
               try {
@@ -2631,6 +2657,7 @@
               errorEl.style.display = 'block';
             }
           } finally {
+            if (timer) clearTimeout(timer);
             if (btn) { btn.disabled = false; btn.textContent = 'Get My Machinery Recommendation'; }
           }
         });

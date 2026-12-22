@@ -60,4 +60,22 @@
   } else {
     addButton();
   }
+
+  // GA4: one delegated listener reports every WhatsApp link click (the floating
+  // button and the static links in the footer, guides and homepage form).
+  // Guarded so the listener is added once even if this file loads twice.
+  if (!window.__waClickTracked) {
+    window.__waClickTracked = true;
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.href || '';
+      if (!/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) return;
+      try {
+        window.dataLayer = window.dataLayer || [];
+        if (typeof window.gtag !== 'function') { window.gtag = function () { window.dataLayer.push(arguments); }; }
+        window.gtag('event', 'whatsapp_click', { page_path: location.pathname, link_url: href });
+      } catch (err) {}
+    }, true);
+  }
 })();
