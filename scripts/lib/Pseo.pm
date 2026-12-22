@@ -189,6 +189,7 @@ sub keyword_norm {
     next if $w eq '' || $w =~ /\A(?:in|for|to|from|a|an|the|and|of|with)\z/;
     $w = $SAME{$w} // $w;
     $w =~ s/(?<=[a-z]{3})(?:es|s)\z// unless $w =~ /(?:ss|us|is)\z/;
+    next if grep { $_ eq $w } @w;   # "exporter ... supplier" counts once
     push @w, $w;
   }
   return join ' ', @w;

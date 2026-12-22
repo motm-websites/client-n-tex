@@ -151,12 +151,17 @@ if (%new) {
     # duplicate topic
     my @mine = @{ $words{$s} };
     if (@mine) {
-      my ($best, $best_r) = ('', 0);
+      my ($best, $best_r, $best_j) = ('', 0, 0);
       for my $o (@old) {
         my %w = map { $_ => 1 } @{ $words{$o} };
         my $shared = grep { $w{$_} } @mine;
         my $r = $shared / @mine;
-        ($best, $best_r) = ($o, $r) if $r > $best_r;
+        # tie-break: the closest normalised keyword (it keeps the place name)
+        my %k = map { $_ => 1 } split / /, $kw{$o};
+        my %m = map { $_ => 1 } split / /, $kw{$s};
+        my $ks = grep { $k{$_} } keys %m;
+        my $j = $ks ? $ks / (keys(%m) + keys(%k) - $ks) : 0;
+        ($best, $best_r, $best_j) = ($o, $r, $j) if $r > $best_r || ($r == $best_r && $j > $best_j);
       }
       if ($best_r >= 0.6) {
         loud(sprintf "guard: NEW guide %s shares %d%% of its topic words with %s. It stays live; a DUPLICATE-TOPIC note was added.", $s, $best_r * 100, $best);
