@@ -69,6 +69,9 @@ for my $s (guide_slugs()) {
   my @w = split ' ', $meta;
   my $summary = @w > 20 ? join(' ', @w[0 .. 19]) . '…' : $meta;
   $summary =~ s/[,;:]…\z/…/;
+  # The Ahmedabad factory is unconfirmed (TODO-CLIENT on that guide), so lists never
+  # repeat it: that card shows its title only.
+  $summary = "" if $summary =~ /Ahmedabad/i;
   my $pub = substr($dp // '', 0, 10);
   my $mod = substr($dm // $dp // '', 0, 10);
   loud("build-site: $s has no datePublished in its Article JSON-LD") if $pub eq '';
@@ -92,7 +95,7 @@ sub card {
   my $date = $g->{mod} ne '' ? qq{\n$ind  <p class="guide-card__date">Updated <time datetime="$g->{mod}">} . format_long_date($g->{mod}) . '</time></p>' : '';
   return qq{$ind<article class="machinery-card guide-card">\n}
        . qq{$ind  <h3><a href="$g->{path}">} . html_escape($g->{title}) . qq{</a></h3>\n}
-       . qq{$ind  <p>} . html_escape($g->{summary}) . '</p>' . $date . "\n"
+       . ($g->{summary} ne "" ? qq{$ind  <p>} . html_escape($g->{summary}) . "</p>" : "") . $date . "\n"
        . qq{$ind</article>};
 }
 
@@ -184,7 +187,7 @@ my $cards = join "\n", map {
   $search =~ s/[^\p{L}\p{N}' ]+/ /g; $search =~ s/\s+/ /g; $search =~ s/^ | $//g;
   qq{      <li class="gp-card" data-search="} . attr_escape($search) . qq{">\n}
   . qq{        <h3><a href="$g->{path}">} . html_escape($g->{title}) . qq{</a></h3>\n}
-  . qq{        <p>} . html_escape($g->{summary}) . qq{</p>\n}
+  . ($g->{summary} ne "" ? qq{        <p>} . html_escape($g->{summary}) . qq{</p>\n} : "")
   . ($g->{mod} ne '' ? qq{        <p class="gp-card__date">Updated <time datetime="$g->{mod}">} . format_long_date($g->{mod}) . qq{</time></p>\n} : '')
   . qq{      </li>}
 } @guides;
