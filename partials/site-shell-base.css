@@ -33,3 +33,14 @@ body { margin: 0; overflow-x: clip; }
 :where(#nav, #footer) a { color: inherit; text-decoration: none; }
 :where(#nav, #footer) :where(ul, ol) { list-style: none; }
 :where(#nav, #footer) button { cursor: pointer; border: none; background: none; font: inherit; }
+
+/* Guide blocks written by scripts/normalize-pseo.pl (breadcrumb, Updated line,
+   sister note, CTA buttons). Kept here because sync-site-shell.mjs inlines this
+   file into every guide. */
+.pseo-generated-content .pseo-breadcrumb { margin: 0 0 0.75rem; font-size: 0.85rem; line-height: 1.5; color: #5d6873; }
+.pseo-generated-content .pseo-breadcrumb span[aria-hidden] { margin: 0 0.25rem; }
+.pseo-generated-content .pseo-updated { margin: 0 0 0.25rem; font-size: 0.875rem; color: #5d6873; }
+.pseo-generated-content .pseo-sister { padding: 0.75rem 1rem; border-radius: 8px; background: #f3f7fa; }
+.pseo-generated-content .pseo-cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1rem; }
+.pseo-generated-content .pseo-cta-actions .pseo-cta-button { margin-top: 0; }
+.pseo-generated-content .pseo-cta-button--whatsapp { background: #0b6b5f; }
